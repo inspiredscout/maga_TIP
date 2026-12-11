@@ -1,0 +1,34 @@
+File: work.test.exe
+Build ID: C:\code\maga_TIP\pz13\bin\work.test.exe2026-12-12 01:02:28.6423078 +0300 MSK
+Type: cpu
+Time: 2026-12-12 01:02:28 MSK
+Duration: 3.86s, Total samples = 3.75s (97.25%)
+Showing nodes accounting for 3.75s, 100% of 3.75s total
+      flat  flat%   sum%        cum   cum%
+     3.33s 88.80% 88.80%      3.33s 88.80%  tip/pz13/internal/work.FibFast (inline)
+     0.34s  9.07% 97.87%      0.34s  9.07%  testing.(*B).Loop (inline)
+     0.06s  1.60% 99.47%      3.73s 99.47%  tip/pz13/internal/work.BenchmarkFibFast
+     0.02s  0.53%   100%      0.02s  0.53%  runtime.cgocall
+         0     0%   100%      0.02s  0.53%  internal/syscall/windows/registry.Key.GetMUIStringValue
+         0     0%   100%      0.02s  0.53%  internal/syscall/windows/registry.regLoadMUIString
+         0     0%   100%      0.02s  0.53%  runtime/pprof.(*profileBuilder).readMapping
+         0     0%   100%      0.02s  0.53%  runtime/pprof.newProfileBuilder
+         0     0%   100%      0.02s  0.53%  runtime/pprof.peBuildID
+         0     0%   100%      0.02s  0.53%  runtime/pprof.profileWriter
+         0     0%   100%      0.02s  0.53%  sync.(*Once).Do (inline)
+         0     0%   100%      0.02s  0.53%  sync.(*Once).doSlow
+         0     0%   100%      0.02s  0.53%  syscall.SyscallN
+         0     0%   100%      0.02s  0.53%  syscall.syscalln
+         0     0%   100%      3.73s 99.47%  testing.(*B).run1.func1
+         0     0%   100%      3.73s 99.47%  testing.(*B).runN
+         0     0%   100%      0.02s  0.53%  time.(*Location).get
+         0     0%   100%      0.02s  0.53%  time.Time.AppendFormat
+         0     0%   100%      0.02s  0.53%  time.Time.Format
+         0     0%   100%      0.02s  0.53%  time.Time.String
+         0     0%   100%      0.02s  0.53%  time.Time.appendFormat
+         0     0%   100%      0.02s  0.53%  time.Time.locabs
+         0     0%   100%      0.02s  0.53%  time.abbrev
+         0     0%   100%      0.02s  0.53%  time.initLocal
+         0     0%   100%      0.02s  0.53%  time.initLocalFromTZI
+         0     0%   100%      0.02s  0.53%  time.matchZoneKey
+         0     0%   100%      0.02s  0.53%  time.toEnglishName

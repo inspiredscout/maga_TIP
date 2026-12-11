@@ -1,0 +1,121 @@
+$ go version && git --version && gofmt -l . && go test -count=1 -v ./... && go vet ./... && go build -o bin/todo.exe .
+go version go1.27.1 windows/amd64
+git version 2.56.1.windows.1
+=== RUN   TestUpdateDelete
+2026/12/12 00:59:50 POST /api/tasks duration=522.5µs
+2026/12/12 00:59:50 PUT /api/tasks/1 duration=0s
+    crud_test.go:20: PUT /api/tasks/1 -> 200 {"id":1,"title":"Готово","done":true,"created_at":"2026-12-11T21:59:50.6640269Z","updated_at":"2026-12-11T21:59:50.6816425Z"}
+2026/12/12 00:59:50 GET /api/tasks/1 duration=0s
+2026/12/12 00:59:50 DELETE /api/tasks/1 duration=0s
+    crud_test.go:29: DELETE /api/tasks/1 -> 204 empty body
+2026/12/12 00:59:50 GET /api/tasks/1 duration=0s
+    crud_test.go:39: GET /api/tasks/1 after delete -> 404 {"error":"task not found"}
+2026/12/12 00:59:50 PUT /api/tasks/1 duration=0s
+    crud_test.go:39: PUT /api/tasks/1 after delete -> 404 {"error":"task not found"}
+2026/12/12 00:59:50 DELETE /api/tasks/1 duration=0s
+    crud_test.go:39: DELETE /api/tasks/1 after delete -> 404 {"error":"task not found"}
+--- PASS: TestUpdateDelete (0.02s)
+=== RUN   TestCreateTask
+2026/12/12 00:59:50 POST /api/tasks duration=0s
+    main_test.go:18: POST /api/tasks -> 201 {"id":1,"title":"Выучить chi","done":false,"created_at":"2026-12-11T21:59:50.6816425Z","updated_at":"2026-12-11T21:59:50.6816425Z"}
+--- PASS: TestCreateTask (0.00s)
+=== RUN   TestHealth
+2026/12/12 00:59:50 GET /health duration=0s
+    main_test.go:26: GET /health -> 200 OK
+--- PASS: TestHealth (0.00s)
+=== RUN   TestReadTasks
+2026/12/12 00:59:50 GET /api/tasks duration=514.4µs
+2026/12/12 00:59:50 POST /api/tasks duration=0s
+2026/12/12 00:59:50 GET /api/tasks duration=0s
+    read_test.go:34: GET /api/tasks -> 200 [{"id":1,"title":"Выучить chi","done":false,"created_at":"2026-12-11T21:59:50.6821569Z","updated_at":"2026-12-11T21:59:50.6821569Z"}]
+2026/12/12 00:59:50 GET /api/tasks/1 duration=0s
+    read_test.go:34: GET /api/tasks/1 -> 200 {"id":1,"title":"Выучить chi","done":false,"created_at":"2026-12-11T21:59:50.6821569Z","updated_at":"2026-12-11T21:59:50.6821569Z"}
+2026/12/12 00:59:50 GET /api/tasks/999 duration=0s
+    read_test.go:34: GET /api/tasks/999 -> 404 {"error":"task not found"}
+2026/12/12 00:59:50 GET /api/tasks/abc duration=0s
+    read_test.go:34: GET /api/tasks/abc -> 400 {"error":"invalid id"}
+2026/12/12 00:59:50 GET /api/tasks/0 duration=0s
+    read_test.go:34: GET /api/tasks/0 -> 400 {"error":"invalid id"}
+--- PASS: TestReadTasks (0.00s)
+=== RUN   TestInvalidInput
+2026/12/12 00:59:50 POST /api/tasks duration=0s
+    validation_test.go:24: POST /api/tasks invalid body -> 400 {"error":"invalid json"}
+2026/12/12 00:59:50 POST /api/tasks duration=0s
+    validation_test.go:24: POST /api/tasks invalid body -> 400 {"error":"title must contain 3 to 100 characters"}
+2026/12/12 00:59:50 POST /api/tasks duration=0s
+    validation_test.go:24: POST /api/tasks invalid body -> 400 {"error":"title must contain 3 to 100 characters"}
+2026/12/12 00:59:50 POST /api/tasks duration=0s
+    validation_test.go:24: POST /api/tasks invalid body -> 400 {"error":"title must contain 3 to 100 characters"}
+2026/12/12 00:59:50 POST /api/tasks duration=0s
+    validation_test.go:24: POST /api/tasks invalid body -> 400 {"error":"title must contain 3 to 100 characters"}
+2026/12/12 00:59:50 POST /api/tasks duration=0s
+    validation_test.go:24: POST /api/tasks invalid body -> 400 {"error":"invalid json"}
+2026/12/12 00:59:50 POST /api/tasks duration=0s
+    validation_test.go:24: POST /api/tasks invalid body -> 400 {"error":"invalid json"}
+2026/12/12 00:59:50 POST /api/tasks duration=0s
+2026/12/12 00:59:50 PUT /api/tasks/1 duration=0s
+    validation_test.go:24: PUT /api/tasks/1 invalid body -> 400 {"error":"invalid json"}
+2026/12/12 00:59:50 PUT /api/tasks/1 duration=0s
+    validation_test.go:24: PUT /api/tasks/1 invalid body -> 400 {"error":"title must contain 3 to 100 characters"}
+2026/12/12 00:59:50 PUT /api/tasks/1 duration=0s
+    validation_test.go:24: PUT /api/tasks/1 invalid body -> 400 {"error":"title must contain 3 to 100 characters"}
+2026/12/12 00:59:50 PUT /api/tasks/1 duration=0s
+    validation_test.go:24: PUT /api/tasks/1 invalid body -> 400 {"error":"title must contain 3 to 100 characters"}
+2026/12/12 00:59:50 PUT /api/tasks/1 duration=0s
+    validation_test.go:24: PUT /api/tasks/1 invalid body -> 400 {"error":"title must contain 3 to 100 characters"}
+2026/12/12 00:59:50 PUT /api/tasks/1 duration=0s
+    validation_test.go:24: PUT /api/tasks/1 invalid body -> 400 {"error":"invalid json"}
+2026/12/12 00:59:50 PUT /api/tasks/1 duration=0s
+    validation_test.go:24: PUT /api/tasks/1 invalid body -> 400 {"error":"invalid json"}
+2026/12/12 00:59:50 POST /api/tasks duration=0s
+--- PASS: TestInvalidInput (0.00s)
+=== RUN   TestCORS
+2026/12/12 00:59:50 OPTIONS /api/tasks duration=0s
+    validation_test.go:40: OPTIONS /api/tasks -> 204 map[Access-Control-Allow-Headers:[Content-Type, Authorization] Access-Control-Allow-Methods:[GET,POST,PUT,DELETE,OPTIONS] Access-Control-Allow-Origin:[*]]
+--- PASS: TestCORS (0.00s)
+=== RUN   TestLogging
+    validation_test.go:51: 2026/12/12 00:59:50 GET /api/tasks duration=0s
+        
+--- PASS: TestLogging (0.00s)
+PASS
+ok  	example.com/pz04	0.553s
+?   	example.com/pz04/internal/task	[no test files]
+?   	example.com/pz04/pkg/middleware	[no test files]
+exit_code=0
+
+$ gofmt -l . && go test ./... && go vet ./... && go build -o bin/todo.exe .
+ok  	example.com/pz04	(cached)
+?   	example.com/pz04/internal/task	[no test files]
+?   	example.com/pz04/pkg/middleware	[no test files]
+final_exit_code=0
+
+LIVE EXECUTABLE C:/code/maga_TIP/pz04/bin/todo.exe port 58267
+GET /health -> 200 {"Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Date": "Fri, 11 Dec 2026 22:00:42 GMT", "Content-Length": "2", "Content-Type": "text/plain; charset=utf-8", "Connection": "close"} OK
+GET /api/tasks -> 200 {"Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json; charset=utf-8", "Date": "Fri, 11 Dec 2026 22:00:42 GMT", "Content-Length": "3", "Connection": "close"} []
+POST /api/tasks -> 201 {"Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json; charset=utf-8", "Date": "Fri, 11 Dec 2026 22:00:42 GMT", "Content-Length": "134", "Connection": "close"} {"id":1,"title":"Учить Go","done":false,"created_at":"2026-12-11T22:00:42.7242208Z","updated_at":"2026-12-11T22:00:42.7242208Z"}
+GET /api/tasks/1 -> 200 {"Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json; charset=utf-8", "Date": "Fri, 11 Dec 2026 22:00:42 GMT", "Content-Length": "134", "Connection": "close"} {"id":1,"title":"Учить Go","done":false,"created_at":"2026-12-11T22:00:42.7242208Z","updated_at":"2026-12-11T22:00:42.7242208Z"}
+GET /api/tasks -> 200 {"Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json; charset=utf-8", "Date": "Fri, 11 Dec 2026 22:00:42 GMT", "Content-Length": "136", "Connection": "close"} [{"id":1,"title":"Учить Go","done":false,"created_at":"2026-12-11T22:00:42.7242208Z","updated_at":"2026-12-11T22:00:42.7242208Z"}]
+PUT /api/tasks/1 -> 200 {"Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json; charset=utf-8", "Date": "Fri, 11 Dec 2026 22:00:42 GMT", "Content-Length": "138", "Connection": "close"} {"id":1,"title":"Изучить chi","done":true,"created_at":"2026-12-11T22:00:42.7242208Z","updated_at":"2026-12-11T22:00:42.7586117Z"}
+GET /api/tasks/1 -> 200 {"Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json; charset=utf-8", "Date": "Fri, 11 Dec 2026 22:00:42 GMT", "Content-Length": "138", "Connection": "close"} {"id":1,"title":"Изучить chi","done":true,"created_at":"2026-12-11T22:00:42.7242208Z","updated_at":"2026-12-11T22:00:42.7586117Z"}
+POST /api/tasks -> 400 {"Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json; charset=utf-8", "Date": "Fri, 11 Dec 2026 22:00:42 GMT", "Content-Length": "51", "Connection": "close"} {"error":"title must contain 3 to 100 characters"}
+GET /api/tasks/abc -> 400 {"Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json; charset=utf-8", "Date": "Fri, 11 Dec 2026 22:00:42 GMT", "Content-Length": "23", "Connection": "close"} {"error":"invalid id"}
+GET /api/tasks/9999 -> 404 {"Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json; charset=utf-8", "Date": "Fri, 11 Dec 2026 22:00:42 GMT", "Content-Length": "27", "Connection": "close"} {"error":"task not found"}
+OPTIONS /api/tasks -> 204 {"Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Date": "Fri, 11 Dec 2026 22:00:42 GMT", "Connection": "close"} 
+DELETE /api/tasks/1 -> 204 {"Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Date": "Fri, 11 Dec 2026 22:00:42 GMT", "Connection": "close"} 
+GET /api/tasks/1 -> 404 {"Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json; charset=utf-8", "Date": "Fri, 11 Dec 2026 22:00:42 GMT", "Content-Length": "27", "Connection": "close"} {"error":"task not found"}
+LIVE HTTP assertions passed
+SERVER LOG:
+2026/12/12 01:00:42 GET /health duration=0s
+2026/12/12 01:00:42 GET /api/tasks duration=515.5µs
+2026/12/12 01:00:42 POST /api/tasks duration=0s
+2026/12/12 01:00:42 GET /api/tasks/1 duration=0s
+2026/12/12 01:00:42 GET /api/tasks duration=0s
+2026/12/12 01:00:42 PUT /api/tasks/1 duration=0s
+2026/12/12 01:00:42 GET /api/tasks/1 duration=0s
+2026/12/12 01:00:42 POST /api/tasks duration=0s
+2026/12/12 01:00:42 GET /api/tasks/abc duration=0s
+2026/12/12 01:00:42 GET /api/tasks/9999 duration=0s
+2026/12/12 01:00:42 OPTIONS /api/tasks duration=0s
+2026/12/12 01:00:42 DELETE /api/tasks/1 duration=0s
+2026/12/12 01:00:42 GET /api/tasks/1 duration=0s
+live_exit_code=0

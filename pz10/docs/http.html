@@ -1,0 +1,55 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>pz10 — curl</title><style>body{font:16px monospace;background:#fff;color:#111;padding:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #ccc;padding-bottom:12px}</style><h1>pz10 — фактические ответы curl</h1><pre>$ curl POST /api/v1/login
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:39 GMT
+Content-Length: 1037
+
+{&quot;access&quot;:&quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJwejEwLWNsaWVudHMiLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNzk3MDI3MDk5LCJpYXQiOjE3OTcwMjYxOTksImlzcyI6InB6MTAtYXV0aCIsImp0aSI6IjAxMDEyODY2YTI3ZjJmY2YxN2NjOGQzNzg3NThlZGRmIiwia2luZCI6ImFjY2VzcyIsInJvbGUiOiJhZG1pbiIsInN1YiI6IjEifQ.AKGFWwkdWwJMQI9xTSqDWpE35UyLPS2ri7Cs1hBZj9E&quot;,&quot;expires_in&quot;:900,&quot;refresh&quot;:&quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJwejEwLWNsaWVudHMiLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNzk3NjMwOTk5LCJpYXQiOjE3OTcwMjYxOTksImlzcyI6InB6MTAtYXV0aCIsImp0aSI6IjJhZGYxZWY3MjM3ZmIxMDA1MzdmNTc5YTczZTEwOWIxIiwia2luZCI6InJlZnJlc2giLCJyb2xlIjoiYWRtaW4iLCJzdWIiOiIxIn0.Gdrg-Kw1L62zTx6rIZ7DnfcXgE2RJLTUnCAcJSWXsqM&quot;,&quot;token&quot;:&quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJwejEwLWNsaWVudHMiLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNzk3MDI3MDk5LCJpYXQiOjE3OTcwMjYxOTksImlzcyI6InB6MTAtYXV0aCIsImp0aSI6IjAxMDEyODY2YTI3ZjJmY2YxN2NjOGQzNzg3NThlZGRmIiwia2luZCI6ImFjY2VzcyIsInJvbGUiOiJhZG1pbiIsInN1YiI6IjEifQ.AKGFWwkdWwJMQI9xTSqDWpE35UyLPS2ri7Cs1hBZj9E&quot;}</pre><pre>$ curl GET /api/v1/me
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:39 GMT
+Content-Length: 54
+
+{&quot;email&quot;:&quot;admin@example.com&quot;,&quot;id&quot;:&quot;1&quot;,&quot;role&quot;:&quot;admin&quot;}</pre><pre>$ curl GET /api/v1/admin/stats
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:39 GMT
+Content-Length: 28
+
+{&quot;users&quot;:2,&quot;version&quot;:&quot;1.0&quot;}</pre><pre>$ curl POST /api/v1/refresh
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:39 GMT
+Content-Length: 1037
+
+{&quot;access&quot;:&quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJwejEwLWNsaWVudHMiLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNzk3MDI3MDk5LCJpYXQiOjE3OTcwMjYxOTksImlzcyI6InB6MTAtYXV0aCIsImp0aSI6IjYwOTZiODRhNTU2OTA2YzJiMGRjMDFiZTk1ZDI3NGZhIiwia2luZCI6ImFjY2VzcyIsInJvbGUiOiJhZG1pbiIsInN1YiI6IjEifQ.0q_cp7NcWahrHeTyEpMut21z__KA1PfehcolZ4ntJM4&quot;,&quot;expires_in&quot;:900,&quot;refresh&quot;:&quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJwejEwLWNsaWVudHMiLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNzk3NjMwOTk5LCJpYXQiOjE3OTcwMjYxOTksImlzcyI6InB6MTAtYXV0aCIsImp0aSI6IjY2NzA2OGNkMjAyNTM4MTA3MmE2ZTQ3MzE4ZGJkY2IwIiwia2luZCI6InJlZnJlc2giLCJyb2xlIjoiYWRtaW4iLCJzdWIiOiIxIn0.nXkgLgyVmGzrmzsXFswqWtFJXign8rsOcUzqtJXWyZM&quot;,&quot;token&quot;:&quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJwejEwLWNsaWVudHMiLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNzk3MDI3MDk5LCJpYXQiOjE3OTcwMjYxOTksImlzcyI6InB6MTAtYXV0aCIsImp0aSI6IjYwOTZiODRhNTU2OTA2YzJiMGRjMDFiZTk1ZDI3NGZhIiwia2luZCI6ImFjY2VzcyIsInJvbGUiOiJhZG1pbiIsInN1YiI6IjEifQ.0q_cp7NcWahrHeTyEpMut21z__KA1PfehcolZ4ntJM4&quot;}</pre><pre>$ curl POST /api/v1/refresh
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:39 GMT
+Content-Length: 25
+
+{&quot;error&quot;:&quot;unauthorized&quot;}</pre><pre>$ curl POST /api/v1/login
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:39 GMT
+Content-Length: 1028
+
+{&quot;access&quot;:&quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJwejEwLWNsaWVudHMiLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJleHAiOjE3OTcwMjcwOTksImlhdCI6MTc5NzAyNjE5OSwiaXNzIjoicHoxMC1hdXRoIiwianRpIjoiMGU3OTQ3ZTYwYzQxMjU5ODBkMWFkYmJjMjBlOWY2NzgiLCJraW5kIjoiYWNjZXNzIiwicm9sZSI6InVzZXIiLCJzdWIiOiIyIn0.pkB7xzx-mUWVSHv_XP5CZJ_AK8qYoUdTvoa_V3aWS98&quot;,&quot;expires_in&quot;:900,&quot;refresh&quot;:&quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJwejEwLWNsaWVudHMiLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJleHAiOjE3OTc2MzA5OTksImlhdCI6MTc5NzAyNjE5OSwiaXNzIjoicHoxMC1hdXRoIiwianRpIjoiMWFmYzllNjRhMDg4NDFlZTJiN2VkZjRjOGEzNTgxYzciLCJraW5kIjoicmVmcmVzaCIsInJvbGUiOiJ1c2VyIiwic3ViIjoiMiJ9.vFqtDISZlVG01qycBoB4qFlAubARgOQm9l9D0NnudmM&quot;,&quot;token&quot;:&quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJwejEwLWNsaWVudHMiLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJleHAiOjE3OTcwMjcwOTksImlhdCI6MTc5NzAyNjE5OSwiaXNzIjoicHoxMC1hdXRoIiwianRpIjoiMGU3OTQ3ZTYwYzQxMjU5ODBkMWFkYmJjMjBlOWY2NzgiLCJraW5kIjoiYWNjZXNzIiwicm9sZSI6InVzZXIiLCJzdWIiOiIyIn0.pkB7xzx-mUWVSHv_XP5CZJ_AK8qYoUdTvoa_V3aWS98&quot;}</pre><pre>$ curl GET /api/v1/admin/stats
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:39 GMT
+Content-Length: 22
+
+{&quot;error&quot;:&quot;forbidden&quot;}</pre><pre>$ curl GET /api/v1/users/1
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:39 GMT
+Content-Length: 22
+
+{&quot;error&quot;:&quot;forbidden&quot;}</pre><pre>$ curl GET /api/v1/users/2
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:39 GMT
+Content-Length: 52
+
+{&quot;id&quot;:&quot;2&quot;,&quot;email&quot;:&quot;user@example.com&quot;,&quot;role&quot;:&quot;user&quot;}</pre>

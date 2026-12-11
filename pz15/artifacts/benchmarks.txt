@@ -1,0 +1,9 @@
+goos: windows
+goarch: amd64
+pkg: tip/pz15/internal/mathx
+cpu: Intel(R) Core(TM) i7-14700K
+BenchmarkSum-28    	1000000000	         0.4496 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSum-28    	1000000000	         0.4687 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSum-28    	1000000000	         0.4426 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	tip/pz15/internal/mathx	1.806s

@@ -1,0 +1,86 @@
+$ go version
+go version go1.27.1 windows/amd64
+exit_code=0
+
+$ go vet ./...
+exit_code=0
+
+$ go build -o bin/ ./cmd/...
+exit_code=0
+
+$ go test -count=1 -v -coverpkg=./internal/... -coverprofile=artifacts/coverage.out ./...
+?   	tip/pz16/cmd/api	[no test files]
+=== RUN   TestDatabaseEffects
+--- PASS: TestDatabaseEffects (0.03s)
+=== RUN   TestUpdateDelete
+--- PASS: TestUpdateDelete (0.03s)
+=== RUN   TestList
+--- PASS: TestList (0.02s)
+=== RUN   TestBadRequests
+=== RUN   TestBadRequests/POST/notes{
+=== RUN   TestBadRequests/POST/notes{"title":"__"}
+=== RUN   TestBadRequests/POST/notes{"title":"ok"}_{}
+=== RUN   TestBadRequests/GET/notes/no
+=== RUN   TestBadRequests/GET/notes/0
+=== RUN   TestBadRequests/GET/notes/99999
+=== RUN   TestBadRequests/PUT/notes/99999{"title":"ok"}
+=== RUN   TestBadRequests/GET/notes?limit=0
+=== RUN   TestBadRequests/GET/notes?after=oops
+--- PASS: TestBadRequests (0.02s)
+    --- PASS: TestBadRequests/POST/notes{ (0.00s)
+    --- PASS: TestBadRequests/POST/notes{"title":"__"} (0.00s)
+    --- PASS: TestBadRequests/POST/notes{"title":"ok"}_{} (0.00s)
+    --- PASS: TestBadRequests/GET/notes/no (0.00s)
+    --- PASS: TestBadRequests/GET/notes/0 (0.00s)
+    --- PASS: TestBadRequests/GET/notes/99999 (0.00s)
+    --- PASS: TestBadRequests/PUT/notes/99999{"title":"ok"} (0.00s)
+    --- PASS: TestBadRequests/GET/notes?limit=0 (0.00s)
+    --- PASS: TestBadRequests/GET/notes?after=oops (0.00s)
+=== RUN   TestCreateGet
+--- PASS: TestCreateGet (0.02s)
+PASS
+coverage: 86.6% of statements in ./internal/...
+ok  	tip/pz16/integration	0.892s	coverage: 86.6% of statements in ./internal/...
+=== RUN   TestRejectSchema
+--- PASS: TestRejectSchema (0.00s)
+PASS
+coverage: 1.7% of statements in ./internal/...
+ok  	tip/pz16/internal/db	0.350s	coverage: 1.7% of statements in ./internal/...
+	tip/pz16/internal/httpapi		coverage: 0.0% of statements
+?   	tip/pz16/internal/models	[no test files]
+	tip/pz16/internal/repo		coverage: 0.0% of statements
+	tip/pz16/internal/service		coverage: 0.0% of statements
+exit_code=0
+
+$ go tool cover -func=artifacts/coverage.out
+tip/pz16/internal/db/migrate.go:10:		Migrate		100.0%
+tip/pz16/internal/httpapi/handlers.go:16:	send		75.0%
+tip/pz16/internal/httpapi/handlers.go:23:	failure		75.0%
+tip/pz16/internal/httpapi/handlers.go:35:	decode		100.0%
+tip/pz16/internal/httpapi/handlers.go:46:	New		87.5%
+tip/pz16/internal/repo/postgres.go:14:		Create		100.0%
+tip/pz16/internal/repo/postgres.go:17:		Update		100.0%
+tip/pz16/internal/repo/postgres.go:20:		Delete		85.7%
+tip/pz16/internal/repo/postgres.go:31:		List		81.8%
+tip/pz16/internal/repo/postgres.go:47:		Get		100.0%
+tip/pz16/internal/service/service.go:15:	Create		100.0%
+tip/pz16/internal/service/service.go:21:	Update		66.7%
+tip/pz16/internal/service/service.go:27:	Delete		100.0%
+tip/pz16/internal/service/service.go:28:	List		100.0%
+tip/pz16/internal/service/service.go:31:	Get		100.0%
+total:						(statements)	87.4%
+exit_code=0
+
+$ go tool cover -html=artifacts/coverage.out -o artifacts/coverage.html
+exit_code=0
+
+$ docker compose config --quiet
+exit_code=0
+
+$ docker compose -f ../compose.yaml ps postgres
+NAME                  IMAGE                COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+maga-tip-postgres-1   postgres:16-alpine   "docker-entrypoint.s…"   postgres   15 minutes ago   Up 15 minutes (healthy)   127.0.0.1:55432->5432/tcp
+exit_code=0
+
+
+Live built API smoke: HTTP /notes 200; POST 201, GET 200, DELETE 204; exit_code=0

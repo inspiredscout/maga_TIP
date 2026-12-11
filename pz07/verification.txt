@@ -1,0 +1,49 @@
+# example.com/pz7/internal/cache
+internal\cache\cache_test.go:2:55: no required module provides package github.com/redis/go-redis/v9; to add it:
+	go get github.com/redis/go-redis/v9
+FAIL	example.com/pz7/internal/cache [setup failed]
+FAIL
+=== RUN   TestSetGetTTL
+--- PASS: TestSetGetTTL (0.16s)
+PASS
+ok  	example.com/pz7/internal/cache	0.945s
+# example.com/pz7/internal/cache [example.com/pz7/internal/cache.test]
+internal\cache\http_test.go:3:136: undefined: Router
+FAIL	example.com/pz7/internal/cache [build failed]
+FAIL
+=== RUN   TestSetGetTTL
+--- PASS: TestSetGetTTL (0.16s)
+=== RUN   TestHTTP
+--- PASS: TestHTTP (0.00s)
+PASS
+ok  	example.com/pz7/internal/cache	0.853s
+
+FINAL VERIFICATION
+go version go1.27.1 windows/amd64
+?   	example.com/pz7/cmd/server	[no test files]
+=== RUN   TestSetGetTTL
+--- PASS: TestSetGetTTL (0.16s)
+=== RUN   TestHTTP
+--- PASS: TestHTTP (0.00s)
+PASS
+ok  	example.com/pz7/internal/cache	0.844s
+
+VERIFIED FINAL: test, vet, build
+?   	example.com/pz7/cmd/server	[no test files]
+=== RUN   TestSetGetTTL
+--- PASS: TestSetGetTTL (0.16s)
+=== RUN   TestHTTP
+--- PASS: TestHTTP (0.00s)
+PASS
+ok  	example.com/pz7/internal/cache	0.887s
+go vet ./...: PASS
+go build: PASS
+
+LIVE EXECUTABLE HTTP SMOKE
+2026/12/12 00:57:44 listening :8087
+GET /set?key=smoke&value=hello => 200 OK: smoke=hello (TTL 10s)
+GET /get?key=smoke => 200 VALUE: smoke=hello
+GET /ttl?key=smoke => 200 TTL for smoke: 9.974s
+GET /get?key=smoke => 404 not found
+
+Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=97c9b7ac751c8f00

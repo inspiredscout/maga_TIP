@@ -1,0 +1,51 @@
+$ go version && git --version && gofmt -l . && go test -count=1 -v ./... && go vet ./... && go build -o bin/myapp.exe ./cmd/myapp
+go version go1.27.1 windows/amd64
+git version 2.56.1.windows.1
+?   	example.com/pz02/cmd/myapp	[no test files]
+=== RUN   TestPing
+2026/12/12 00:59:41 192.0.2.1:1234 GET /ping request_id=c49af0f7894b2e9e
+    app_test.go:23: GET /ping -> 200 {"status":"ok","time":"2026-12-11T21:59:41Z"}
+--- PASS: TestPing (0.02s)
+=== RUN   TestRoot
+2026/12/12 00:59:41 192.0.2.1:1234 GET / request_id=9ec17fc72d852fad
+    app_test.go:31: GET / -> 200 "Hello, Go project structure!\n"
+--- PASS: TestRoot (0.00s)
+=== RUN   TestRequestID
+2026/12/12 00:59:41 192.0.2.1:1234 GET /ping request_id=06a9a33d101fa6f5
+    features_test.go:21: GET /ping X-Request-Id="" -> "06a9a33d101fa6f5"
+2026/12/12 00:59:41 192.0.2.1:1234 GET /ping request_id=demo-123
+    features_test.go:21: GET /ping X-Request-Id="demo-123" -> "demo-123"
+--- PASS: TestRequestID (0.00s)
+=== RUN   TestFail
+2026/12/12 00:59:41 192.0.2.1:1234 GET /fail request_id=ff185359f68ab270
+    features_test.go:30: GET /fail -> 400 {"error":"bad_request_example"}
+--- PASS: TestFail (0.00s)
+=== RUN   TestRequestLog
+    features_test.go:45: 2026/12/12 00:59:41 127.0.0.1:1234 GET /ping request_id=70d4fe42d50ed7ea
+        
+--- PASS: TestRequestLog (0.00s)
+PASS
+ok  	example.com/pz02/internal/app	0.493s
+?   	example.com/pz02/internal/app/handlers	[no test files]
+?   	example.com/pz02/utils	[no test files]
+exit_code=0
+
+$ gofmt -l . && go test ./... && go vet ./... && go build -o bin/myapp.exe ./cmd/myapp
+?   	example.com/pz02/cmd/myapp	[no test files]
+ok  	example.com/pz02/internal/app	(cached)
+?   	example.com/pz02/internal/app/handlers	[no test files]
+?   	example.com/pz02/utils	[no test files]
+final_exit_code=0
+
+LIVE EXECUTABLE C:/code/maga_TIP/pz02/bin/myapp.exe port 50595
+GET / -> 200 {"Content-Type": "text/plain; charset=utf-8", "X-Request-Id": "64d201e59b5beef0", "Date": "Fri, 11 Dec 2026 22:00:28 GMT", "Content-Length": "29", "Connection": "close"} Hello, Go project structure!
+GET /ping -> 200 {"Content-Type": "application/json; charset=utf-8", "X-Request-Id": "4de7ca9cf899d4d2", "Date": "Fri, 11 Dec 2026 22:00:28 GMT", "Content-Length": "46", "Connection": "close"} {"status":"ok","time":"2026-12-11T22:00:28Z"}
+GET /ping -> 200 {"Content-Type": "application/json; charset=utf-8", "X-Request-Id": "demo-123", "Date": "Fri, 11 Dec 2026 22:00:28 GMT", "Content-Length": "46", "Connection": "close"} {"status":"ok","time":"2026-12-11T22:00:28Z"}
+GET /fail -> 400 {"Content-Type": "application/json; charset=utf-8", "X-Request-Id": "033cd3b5ad0078b0", "Date": "Fri, 11 Dec 2026 22:00:28 GMT", "Content-Length": "32", "Connection": "close"} {"error":"bad_request_example"}
+LIVE HTTP assertions passed
+SERVER LOG:
+2026/12/12 01:00:28 127.0.0.1:50601 GET / request_id=64d201e59b5beef0
+2026/12/12 01:00:28 127.0.0.1:50602 GET /ping request_id=4de7ca9cf899d4d2
+2026/12/12 01:00:28 127.0.0.1:50603 GET /ping request_id=demo-123
+2026/12/12 01:00:28 127.0.0.1:50604 GET /fail request_id=033cd3b5ad0078b0
+live_exit_code=0

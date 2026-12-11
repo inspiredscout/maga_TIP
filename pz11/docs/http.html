@@ -1,0 +1,29 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>pz11 — curl</title><style>body{font:16px monospace;background:#fff;color:#111;padding:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #ccc;padding-bottom:12px}</style><h1>pz11 — фактические ответы curl</h1><pre>$ curl POST /api/v1/notes
+HTTP/1.1 201 Created
+Content-Type: application/json
+Location: /api/v1/notes/1
+Date: Fri, 11 Dec 2026 21:56:40 GMT
+Content-Length: 89
+
+{&quot;id&quot;:1,&quot;title&quot;:&quot;Curl note&quot;,&quot;content&quot;:&quot;Text&quot;,&quot;createdAt&quot;:&quot;2026-12-11T21:56:40.7177127Z&quot;}</pre><pre>$ curl GET /api/v1/notes/1
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:40 GMT
+Content-Length: 89
+
+{&quot;id&quot;:1,&quot;title&quot;:&quot;Curl note&quot;,&quot;content&quot;:&quot;Text&quot;,&quot;createdAt&quot;:&quot;2026-12-11T21:56:40.7177127Z&quot;}</pre><pre>$ curl PATCH /api/v1/notes/1
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:40 GMT
+Content-Length: 135
+
+{&quot;id&quot;:1,&quot;title&quot;:&quot;Curl note&quot;,&quot;content&quot;:&quot;Updated&quot;,&quot;createdAt&quot;:&quot;2026-12-11T21:56:40.7177127Z&quot;,&quot;updatedAt&quot;:&quot;2026-12-11T21:56:40.7429918Z&quot;}</pre><pre>$ curl DELETE /api/v1/notes/1
+HTTP/1.1 204 No Content
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:40 GMT</pre><pre>$ curl GET /api/v1/notes/1
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:40 GMT
+Content-Length: 22
+
+{&quot;error&quot;:&quot;not_found&quot;}</pre>

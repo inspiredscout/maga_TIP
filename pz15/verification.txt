@@ -1,0 +1,98 @@
+$ go version
+go version go1.27.1 windows/amd64
+exit_code=0
+
+$ go vet ./...
+exit_code=0
+
+$ go build -o bin/ ./cmd/...
+exit_code=0
+
+$ go test -count=1 -v -coverpkg=./internal/... -coverprofile=artifacts/coverage.out ./...
+?   	tip/pz15/cmd/demo	[no test files]
+=== RUN   TestDivide_OkAndError
+=== RUN   TestDivide_OkAndError/normal
+=== RUN   TestDivide_OkAndError/negative
+=== RUN   TestDivide_OkAndError/truncated
+=== RUN   TestDivide_OkAndError/zero_numerator
+=== RUN   TestDivide_OkAndError/zero_divisor
+--- PASS: TestDivide_OkAndError (0.00s)
+    --- PASS: TestDivide_OkAndError/normal (0.00s)
+    --- PASS: TestDivide_OkAndError/negative (0.00s)
+    --- PASS: TestDivide_OkAndError/truncated (0.00s)
+    --- PASS: TestDivide_OkAndError/zero_numerator (0.00s)
+    --- PASS: TestDivide_OkAndError/zero_divisor (0.00s)
+=== RUN   TestSum_Table
+=== RUN   TestSum_Table/positive
+=== RUN   TestSum_Table/negative
+=== RUN   TestSum_Table/mixed
+=== RUN   TestSum_Table/zero
+--- PASS: TestSum_Table (0.00s)
+    --- PASS: TestSum_Table/positive (0.00s)
+    --- PASS: TestSum_Table/negative (0.00s)
+    --- PASS: TestSum_Table/mixed (0.00s)
+    --- PASS: TestSum_Table/zero (0.00s)
+PASS
+coverage: 28.6% of statements in ./internal/...
+ok  	tip/pz15/internal/mathx	0.520s	coverage: 28.6% of statements in ./internal/...
+=== RUN   TestService_FindIDByEmail
+=== RUN   TestService_FindIDByEmail/found
+=== RUN   TestService_FindIDByEmail/missing
+=== RUN   TestService_FindIDByEmail/backend
+--- PASS: TestService_FindIDByEmail (0.00s)
+    --- PASS: TestService_FindIDByEmail/found (0.00s)
+    --- PASS: TestService_FindIDByEmail/missing (0.00s)
+    --- PASS: TestService_FindIDByEmail/backend (0.00s)
+PASS
+coverage: 35.7% of statements in ./internal/...
+ok  	tip/pz15/internal/service	0.497s	coverage: 35.7% of statements in ./internal/...
+=== RUN   TestClip
+=== RUN   TestClip/empty
+=== RUN   TestClip/zero
+=== RUN   TestClip/negative
+=== RUN   TestClip/equal
+=== RUN   TestClip/greater
+=== RUN   TestClip/cut
+--- PASS: TestClip (0.00s)
+    --- PASS: TestClip/empty (0.00s)
+    --- PASS: TestClip/zero (0.00s)
+    --- PASS: TestClip/negative (0.00s)
+    --- PASS: TestClip/equal (0.00s)
+    --- PASS: TestClip/greater (0.00s)
+    --- PASS: TestClip/cut (0.00s)
+PASS
+coverage: 35.7% of statements in ./internal/...
+ok  	tip/pz15/internal/stringsx	0.482s	coverage: 35.7% of statements in ./internal/...
+exit_code=0
+
+$ go tool cover -func=artifacts/coverage.out
+tip/pz15/internal/mathx/divide.go:7:		Divide		100.0%
+tip/pz15/internal/mathx/mathx.go:3:		Sum		100.0%
+tip/pz15/internal/service/service.go:17:	New		100.0%
+tip/pz15/internal/service/service.go:18:	FindIDByEmail	100.0%
+tip/pz15/internal/stringsx/stringsx.go:3:	Clip		100.0%
+total:						(statements)	100.0%
+exit_code=0
+
+$ go tool cover -html=artifacts/coverage.out -o artifacts/coverage.html
+exit_code=0
+
+
+$ saved benchmark run: artifacts/benchmarks.txt
+goos: windows
+goarch: amd64
+pkg: tip/pz15/internal/mathx
+cpu: Intel(R) Core(TM) i7-14700K
+BenchmarkSum-28    	1000000000	         0.4496 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSum-28    	1000000000	         0.4687 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSum-28    	1000000000	         0.4426 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	tip/pz15/internal/mathx	1.806s
+
+$ go run ./cmd/demo
+5 hel
+exit_code=0
+
+ok  	tip/pz15/internal/mathx	0.565s	coverage: 100.0% of statements
+ok  	tip/pz15/internal/service	0.554s	coverage: 100.0% of statements
+ok  	tip/pz15/internal/stringsx	0.560s	coverage: 100.0% of statements

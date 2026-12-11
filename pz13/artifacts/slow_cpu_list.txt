@@ -1,0 +1,9 @@
+Total: 5.68s
+ROUTINE ======================== tip/pz13/internal/work.Fib in C:\code\maga_TIP\pz13\internal\work\work.go
+     5.30s      8.44s (flat, cum) 148.59% of Total
+     1.65s      1.69s     10:func Fib(n int) int {
+     270ms      270ms     11:	if n < 2 {
+     1.12s      1.12s     12:		return n
+         .          .     13:	}
+     2.26s      5.36s     14:	return Fib(n-1) + Fib(n-2)
+         .          .     15:}

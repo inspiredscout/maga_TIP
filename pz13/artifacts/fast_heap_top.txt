@@ -1,0 +1,108 @@
+File: api.exe
+Build ID: C:\code\maga_TIP\pz13\bin\api.exe2026-12-12 01:00:04.7346352 +0300 MSK
+Type: alloc_space
+Time: 2026-12-12 01:00:12 MSK
+Showing nodes accounting for 23438.24kB, 100% of 23438.24kB total
+      flat  flat%   sum%        cum   cum%
+ 3090.65kB 13.19% 13.19%  3090.65kB 13.19%  runtime.mallocgc
+ 3072.87kB 13.11% 26.30%  3072.87kB 13.11%  net/url.parseQuery
+ 2368.55kB 10.11% 36.40%  2368.55kB 10.11%  runtime/pprof.StartCPUProfile
+ 2048.54kB  8.74% 45.14%  2048.54kB  8.74%  net/textproto.readMIMEHeader
+ 1536.07kB  6.55% 51.70%  1536.07kB  6.55%  internal/poll.init.func7
+ 1536.02kB  6.55% 58.25%  1536.02kB  6.55%  net.IP.String
+ 1377.12kB  5.88% 64.13%  1377.12kB  5.88%  compress/flate.(*fastGen).addBlock
+ 1024.34kB  4.37% 68.50%  1024.34kB  4.37%  net/http.Header.Clone (inline)
+ 1024.22kB  4.37% 72.87%  1024.22kB  4.37%  net.newFD (inline)
+ 1024.05kB  4.37% 77.23%  4096.91kB 17.48%  net/url.ParseQuery (inline)
+  655.29kB  2.80% 80.03%  1238.30kB  5.28%  compress/flate.NewWriter (inline)
+  583.01kB  2.49% 82.52%   583.01kB  2.49%  compress/flate.newFastEnc (inline)
+     513kB  2.19% 84.71%      513kB  2.19%  bufio.NewWriterSize (inline)
+  512.17kB  2.19% 86.89%   512.17kB  2.19%  net/textproto.MIMEHeader.Set (inline)
+  512.12kB  2.18% 89.08%  4097.83kB 17.48%  net/http.(*conn).readRequest
+  512.10kB  2.18% 91.26%   512.10kB  2.18%  context.(*cancelCtx).propagateCancel
+  512.07kB  2.18% 93.45%   512.07kB  2.18%  net/url.parse
+  512.03kB  2.18% 95.63%  2560.11kB 10.92%  internal/poll.(*FD).execIO
+  512.01kB  2.18% 97.82%   512.01kB  2.18%  internal/syscall/windows.errnoErr (inline)
+  512.01kB  2.18%   100%   512.01kB  2.18%  runtime/pprof.allFrames
+         0     0%   100%  1377.12kB  5.88%  compress/flate.(*Writer).Close (inline)
+         0     0%   100%  1377.12kB  5.88%  compress/flate.(*compressor).close
+         0     0%   100%  1377.12kB  5.88%  compress/flate.(*compressor).deflateFast
+         0     0%   100%   583.01kB  2.49%  compress/flate.(*compressor).init
+         0     0%   100%  1377.12kB  5.88%  compress/flate.(*fastEncL1).encode
+         0     0%   100%  1377.12kB  5.88%  compress/gzip.(*Writer).Close
+         0     0%   100%  1238.30kB  5.28%  compress/gzip.(*Writer).Write
+         0     0%   100%   512.10kB  2.18%  context.WithCancel
+         0     0%   100%   512.10kB  2.18%  context.withCancel (inline)
+         0     0%   100%  1024.34kB  4.37%  fmt.Fprintln
+         0     0%   100%  2560.11kB 10.92%  internal/poll.(*FD).Read
+         0     0%   100%   512.01kB  2.18%  internal/syscall/windows.WSAGetOverlappedResult
+         0     0%   100%  1024.22kB  4.37%  main.main
+         0     0%   100%  1536.02kB  6.55%  net.(*TCPAddr).String
+         0     0%   100%  1024.22kB  4.37%  net.(*TCPListener).Accept
+         0     0%   100%  1024.22kB  4.37%  net.(*TCPListener).accept
+         0     0%   100%  2560.11kB 10.92%  net.(*conn).Read
+         0     0%   100%  2560.11kB 10.92%  net.(*netFD).Read
+         0     0%   100%  1024.22kB  4.37%  net.(*netFD).accept
+         0     0%   100%  1536.02kB  6.55%  net.ipEmptyString (inline)
+         0     0%   100%  9345.83kB 39.87%  net/http.(*ServeMux).ServeHTTP
+         0     0%   100%  1024.22kB  4.37%  net/http.(*Server).ListenAndServe
+         0     0%   100%  1024.22kB  4.37%  net/http.(*Server).Serve
+         0     0%   100% 14979.68kB 63.91%  net/http.(*conn).serve
+         0     0%   100%  2560.11kB 10.92%  net/http.(*connReader).backgroundRead
+         0     0%   100%  1024.34kB  4.37%  net/http.(*response).Write
+         0     0%   100%  1024.34kB  4.37%  net/http.(*response).WriteHeader
+         0     0%   100%  1024.34kB  4.37%  net/http.(*response).write
+         0     0%   100%  9345.83kB 39.87%  net/http.HandlerFunc.ServeHTTP
+         0     0%   100%   512.17kB  2.19%  net/http.Header.Set (inline)
+         0     0%   100%  1024.22kB  4.37%  net/http.ListenAndServe (inline)
+         0     0%   100%      513kB  2.19%  net/http.newBufioWriterSize
+         0     0%   100%  2560.61kB 10.92%  net/http.readRequestLimit
+         0     0%   100%  9345.83kB 39.87%  net/http.serverHandler.ServeHTTP
+         0     0%   100%  1343.85kB  5.73%  net/http/pprof.Index
+         0     0%   100%  2368.55kB 10.11%  net/http/pprof.Profile
+         0     0%   100%  1343.85kB  5.73%  net/http/pprof.handler.ServeHTTP
+         0     0%   100%  4096.91kB 17.48%  net/url.(*URL).Query
+         0     0%   100%   512.07kB  2.18%  net/url.ParseRequestURI
+         0     0%   100%   512.01kB  2.18%  runtime.(*scavengerState).sleep
+         0     0%   100%   512.01kB  2.18%  runtime.(*timer).maybeAdd
+         0     0%   100%   512.01kB  2.18%  runtime.(*timer).modify
+         0     0%   100%   512.01kB  2.18%  runtime.(*timer).reset (inline)
+         0     0%   100%   512.01kB  2.18%  runtime.(*timers).addHeap
+         0     0%   100%  1538.56kB  6.56%  runtime.allocm
+         0     0%   100%   512.01kB  2.18%  runtime.bgscavenge
+         0     0%   100%   512.56kB  2.19%  runtime.gopreempt_m (inline)
+         0     0%   100%   512.56kB  2.19%  runtime.goschedImpl
+         0     0%   100%   512.01kB  2.18%  runtime.growslice
+         0     0%   100%   512.56kB  2.19%  runtime.mProfStackInit (inline)
+         0     0%   100%  1024.22kB  4.37%  runtime.main
+         0     0%   100%   512.56kB  2.19%  runtime.makeProfStackFP (inline)
+         0     0%   100%   512.56kB  2.19%  runtime.makeslice
+         0     0%   100%   512.56kB  2.19%  runtime.mcommoninit
+         0     0%   100%   512.56kB  2.19%  runtime.morestack
+         0     0%   100%     1026kB  4.38%  runtime.mstart
+         0     0%   100%     1026kB  4.38%  runtime.mstart0
+         0     0%   100%     1026kB  4.38%  runtime.mstart1
+         0     0%   100%  1538.56kB  6.56%  runtime.newm
+         0     0%   100%  2066.08kB  8.82%  runtime.newobject
+         0     0%   100%   512.56kB  2.19%  runtime.newstack
+         0     0%   100%  1040.08kB  4.44%  runtime.procresize
+         0     0%   100%  1025.56kB  4.38%  runtime.resetspinning
+         0     0%   100%  1040.08kB  4.44%  runtime.rt0_go
+         0     0%   100%  1040.08kB  4.44%  runtime.schedinit
+         0     0%   100%  1538.56kB  6.56%  runtime.schedule
+         0     0%   100%  1538.56kB  6.56%  runtime.startm
+         0     0%   100%  1538.56kB  6.56%  runtime.wakep
+         0     0%   100%  1343.85kB  5.73%  runtime/pprof.(*Profile).WriteTo
+         0     0%   100%   512.01kB  2.18%  runtime/pprof.(*profileBuilder).appendLocsForStack
+         0     0%   100%  3127.42kB 13.34%  runtime/pprof.(*profileBuilder).build
+         0     0%   100%   583.01kB  2.49%  runtime/pprof.(*profileBuilder).flush
+         0     0%   100%   583.01kB  2.49%  runtime/pprof.(*profileBuilder).pbSample
+         0     0%   100%   655.29kB  2.80%  runtime/pprof.printCountCycleProfile
+         0     0%   100%   688.56kB  2.94%  runtime/pprof.printCountProfile
+         0     0%   100%  1783.57kB  7.61%  runtime/pprof.profileWriter
+         0     0%   100%   688.56kB  2.94%  runtime/pprof.writeGoroutine
+         0     0%   100%   655.29kB  2.80%  runtime/pprof.writeMutex
+         0     0%   100%   655.29kB  2.80%  runtime/pprof.writeProfileInternal
+         0     0%   100%   688.56kB  2.94%  runtime/pprof.writeRuntimeProfile
+         0     0%   100%  1536.07kB  6.55%  sync.(*Pool).Get
+         0     0%   100%  5633.43kB 24.04%  tip/pz13/internal/httpapi.New.func1

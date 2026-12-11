@@ -1,0 +1,113 @@
+# example.com/pz6/internal/httpapi
+internal\httpapi\handlers_test.go:2:94: no required module provides package example.com/pz6/internal/db; to add it:
+	go get example.com/pz6/internal/db
+FAIL	example.com/pz6/internal/httpapi [setup failed]
+FAIL
+?   	example.com/pz6/internal/db	[no test files]
+=== RUN   TestCreateUser
+--- PASS: TestCreateUser (0.07s)
+PASS
+ok  	example.com/pz6/internal/httpapi	0.184s
+?   	example.com/pz6/internal/models	[no test files]
+?   	example.com/pz6/internal/db	[no test files]
+=== RUN   TestNoteRelations
+    handlers_test.go:5: 404 404 page not found
+--- FAIL: TestNoteRelations (0.15s)
+=== RUN   TestCreateUser
+--- PASS: TestCreateUser (0.11s)
+FAIL
+FAIL	example.com/pz6/internal/httpapi	0.379s
+?   	example.com/pz6/internal/models	[no test files]
+FAIL
+?   	example.com/pz6/internal/db	[no test files]
+=== RUN   TestNoteRelations
+--- PASS: TestNoteRelations (0.19s)
+=== RUN   TestCreateUser
+--- PASS: TestCreateUser (0.15s)
+PASS
+ok  	example.com/pz6/internal/httpapi	0.459s
+?   	example.com/pz6/internal/models	[no test files]
+
+FINAL VERIFICATION
+go version go1.27.1 windows/amd64
+?   	example.com/pz6/cmd/server	[no test files]
+?   	example.com/pz6/internal/db	[no test files]
+=== RUN   TestNoteRelations
+--- PASS: TestNoteRelations (0.18s)
+=== RUN   TestCreateUser
+--- PASS: TestCreateUser (0.12s)
+PASS
+ok  	example.com/pz6/internal/httpapi	0.444s
+?   	example.com/pz6/internal/models	[no test files]
+
+VERIFIED FINAL: test, vet, build
+?   	example.com/pz6/cmd/server	[no test files]
+?   	example.com/pz6/internal/db	[no test files]
+=== RUN   TestNoteRelations
+--- PASS: TestNoteRelations (0.17s)
+=== RUN   TestCreateUser
+--- PASS: TestCreateUser (0.12s)
+PASS
+ok  	example.com/pz6/internal/httpapi	0.414s
+?   	example.com/pz6/internal/models	[no test files]
+go vet ./...: PASS
+go build: PASS
+
+LIVE EXECUTABLE HTTP SMOKE
+2026/12/12 00:57:44 listening :8086
+POST /users => 201 {"id":15,"name":"Smoke","email":"smoke-1797026264590656900@example.com","createdAt":"2026-12-12T00:57:44.591607+03:00","updatedAt":"2026-12-12T00:57:44.591607+03:00"}
+
+POST /notes => 201 {"id":4,"title":"Smoke","content":"Body","userId":15,"user":{"id":15,"name":"Smoke","email":"smoke-1797026264590656900@example.com","createdAt":"2026-12-12T00:57:44.591607+03:00","updatedAt":"2026-12-12T00:57:44.591607+03:00"},"tags":[{"id":1,"name":"go","createdAt":"2026-12-12T00:52:52.049053+03:00","updatedAt":"2026-12-12T00:52:52.049053+03:00"},{"id":2,"name":"gorm","createdAt":"2026-12-12T00:52:52.05218+03:00","updatedAt":"2026-12-12T00:52:52.05218+03:00"}],"createdAt":"2026-12-12T00:57:44.603034+03:00","updatedAt":"2026-12-12T00:57:44.603034+03:00"}
+
+GET /notes/4 => 200 {"id":4,"title":"Smoke","content":"Body","userId":15,"user":{"id":15,"name":"Smoke","email":"smoke-1797026264590656900@example.com","createdAt":"2026-12-12T00:57:44.591607+03:00","updatedAt":"2026-12-12T00:57:44.591607+03:00"},"tags":[{"id":1,"name":"go","createdAt":"2026-12-12T00:52:52.049053+03:00","updatedAt":"2026-12-12T00:52:52.049053+03:00"},{"id":2,"name":"gorm","createdAt":"2026-12-12T00:52:52.05218+03:00","updatedAt":"2026-12-12T00:52:52.05218+03:00"}],"createdAt":"2026-12-12T00:57:44.603034+03:00","updatedAt":"2026-12-12T00:57:44.603034+03:00"}
+
+                                       Table "public.pz06_notes"
+   Column   |           Type           | Collation | Nullable |                Default                 
+------------+--------------------------+-----------+----------+----------------------------------------
+ id         | bigint                   |           | not null | nextval('pz06_notes_id_seq'::regclass)
+ title      | character varying(200)   |           | not null | 
+ content    | text                     |           |          | 
+ user_id    | bigint                   |           | not null | 
+ created_at | timestamp with time zone |           |          | 
+ updated_at | timestamp with time zone |           |          | 
+Indexes:
+    "pz06_notes_pkey" PRIMARY KEY, btree (id)
+Foreign-key constraints:
+    "fk_pz06_users_notes" FOREIGN KEY (user_id) REFERENCES pz06_users(id)
+Referenced by:
+    TABLE "pz06_pz06_note_tags" CONSTRAINT "fk_pz06_pz06_note_tags_note" FOREIGN KEY (note_id) REFERENCES pz06_notes(id)
+
+?   	example.com/pz6/cmd/server	[no test files]
+?   	example.com/pz6/internal/db	[no test files]
+=== RUN   TestNoteRelations
+    handlers_test.go:42: expected pz06_note_tags join table
+--- FAIL: TestNoteRelations (0.12s)
+=== RUN   TestCreateUser
+    handlers_test.go:73: expected pz06_note_tags join table
+--- FAIL: TestCreateUser (0.11s)
+FAIL
+FAIL	example.com/pz6/internal/httpapi	0.365s
+?   	example.com/pz6/internal/models	[no test files]
+FAIL
+?   	example.com/pz6/cmd/server	[no test files]
+?   	example.com/pz6/internal/db	[no test files]
+=== RUN   TestNoteRelations
+--- PASS: TestNoteRelations (0.13s)
+=== RUN   TestCreateUser
+--- PASS: TestCreateUser (0.11s)
+PASS
+ok  	example.com/pz6/internal/httpapi	0.370s
+?   	example.com/pz6/internal/models	[no test files]
+go vet: PASS
+go build: PASS
+           Table "public.pz06_note_tags"
+ Column  |  Type  | Collation | Nullable | Default 
+---------+--------+-----------+----------+---------
+ tag_id  | bigint |           | not null | 
+ note_id | bigint |           | not null | 
+Indexes:
+    "pz06_note_tags_pkey" PRIMARY KEY, btree (tag_id, note_id)
+Foreign-key constraints:
+    "fk_pz06_note_tags_note" FOREIGN KEY (note_id) REFERENCES pz06_notes(id)
+    "fk_pz06_note_tags_tag" FOREIGN KEY (tag_id) REFERENCES pz06_tags(id)
+

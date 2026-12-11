@@ -1,0 +1,103 @@
+$ go version && git --version && gofmt -l . && go test -count=1 -v ./... && go vet ./... && go build -o bin/server.exe ./cmd/server
+go version go1.27.1 windows/amd64
+git version 2.56.1.windows.1
+?   	example.com/pz03/cmd/server	[no test files]
+=== RUN   TestPatchDelete
+2026/12/12 00:59:46 POST /tasks 201 duration=516.8µs
+2026/12/12 00:59:46 PATCH /tasks/1 200 duration=0s
+    crud_test.go:15: PATCH /tasks/1 -> 200 {"id":1,"title":"Учить Go","done":true}
+2026/12/12 00:59:46 DELETE /tasks/1 204 duration=0s
+    crud_test.go:20: DELETE /tasks/1 -> 204 empty body
+2026/12/12 00:59:46 GET /tasks/1 404 duration=0s
+2026/12/12 00:59:46 OPTIONS /tasks 204 duration=0s
+--- PASS: TestPatchDelete (0.02s)
+=== RUN   TestCreateTask
+2026/12/12 00:59:46 POST /tasks 201 duration=0s
+    handlers_test.go:18: POST /tasks -> 201 {"id":1,"title":"Купить молоко","done":false}
+--- PASS: TestCreateTask (0.00s)
+=== RUN   TestHealth
+2026/12/12 00:59:46 GET /health 200 duration=0s
+    handlers_test.go:26: GET /health -> 200 {"status":"ok"}
+--- PASS: TestHealth (0.00s)
+=== RUN   TestReadTasks
+2026/12/12 00:59:46 GET /tasks 200 duration=0s
+2026/12/12 00:59:46 POST /tasks 201 duration=0s
+2026/12/12 00:59:46 POST /tasks 201 duration=0s
+2026/12/12 00:59:46 GET /tasks 200 duration=0s
+    read_test.go:35: GET /tasks -> 200 [{"id":1,"title":"Купить молоко","done":false},{"id":2,"title":"Учить Go","done":false}]
+2026/12/12 00:59:46 GET /tasks 200 duration=0s
+    read_test.go:35: GET /tasks?q=МОЛОКО -> 200 [{"id":1,"title":"Купить молоко","done":false}]
+2026/12/12 00:59:46 GET /tasks/1 200 duration=0s
+    read_test.go:35: GET /tasks/1 -> 200 {"id":1,"title":"Купить молоко","done":false}
+2026/12/12 00:59:46 GET /tasks/999 404 duration=0s
+    read_test.go:35: GET /tasks/999 -> 404 {"error":"task not found"}
+2026/12/12 00:59:46 GET /tasks/abc 400 duration=0s
+    read_test.go:35: GET /tasks/abc -> 400 {"error":"invalid id"}
+2026/12/12 00:59:46 GET /tasks/-1 400 duration=0s
+    read_test.go:35: GET /tasks/-1 -> 400 {"error":"invalid id"}
+2026/12/12 00:59:46 GET /tasks/1/extra 404 duration=0s
+    read_test.go:35: GET /tasks/1/extra -> 404 {"error":"invalid path"}
+2026/12/12 00:59:46 GET /tasks 200 duration=0s
+--- PASS: TestReadTasks (0.00s)
+=== RUN   TestInvalidTask
+2026/12/12 00:59:46 POST /tasks 400 duration=0s
+    validation_test.go:21: POST /tasks { -> 400 {"error":"invalid json"}
+2026/12/12 00:59:46 POST /tasks 400 duration=0s
+    validation_test.go:21: POST /tasks {} -> 400 {"error":"title is required"}
+2026/12/12 00:59:46 POST /tasks 400 duration=0s
+    validation_test.go:21: POST /tasks {"title":"   "} -> 400 {"error":"title is required"}
+2026/12/12 00:59:46 POST /tasks 422 duration=0s
+    validation_test.go:21: POST /tasks {"title":"ab"} -> 422 {"error":"title must contain 3 to 140 characters"}
+2026/12/12 00:59:46 POST /tasks 422 duration=0s
+    validation_test.go:21: POST /tasks {"title":"яяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя"} -> 422 {"error":"title must contain 3 to 140 characters"}
+2026/12/12 00:59:46 POST /tasks 400 duration=0s
+    validation_test.go:21: POST /tasks {"title":"valid"} {} -> 400 {"error":"invalid json"}
+2026/12/12 00:59:46 POST /tasks 400 duration=0s
+    validation_test.go:21: POST /tasks {"title":"valid","extra":1} -> 400 {"error":"invalid json"}
+2026/12/12 00:59:46 POST /tasks 400 duration=0s
+--- PASS: TestInvalidTask (0.00s)
+=== RUN   TestLogging
+    validation_test.go:40: 2026/12/12 00:59:46 GET /tasks/999 404 duration=511.5µs
+        
+--- PASS: TestLogging (0.00s)
+PASS
+ok  	example.com/pz03/internal/api	0.497s
+?   	example.com/pz03/internal/storage	[no test files]
+exit_code=0
+
+$ gofmt -l . && go test ./... && go vet ./... && go build -o bin/server.exe ./cmd/server
+?   	example.com/pz03/cmd/server	[no test files]
+ok  	example.com/pz03/internal/api	(cached)
+?   	example.com/pz03/internal/storage	[no test files]
+final_exit_code=0
+
+LIVE EXECUTABLE C:/code/maga_TIP/pz03/bin/server.exe port 56044
+GET /health -> 200 {"Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "GET,POST,PATCH,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json", "Date": "Fri, 11 Dec 2026 22:00:37 GMT", "Content-Length": "15", "Connection": "close"} {"status":"ok"}
+GET /tasks -> 200 {"Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "GET,POST,PATCH,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json", "Date": "Fri, 11 Dec 2026 22:00:37 GMT", "Content-Length": "3", "Connection": "close"} []
+POST /tasks -> 201 {"Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "GET,POST,PATCH,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json", "Date": "Fri, 11 Dec 2026 22:00:37 GMT", "Content-Length": "46", "Connection": "close"} {"id":1,"title":"Учить Go","done":false}
+GET /tasks/1 -> 200 {"Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "GET,POST,PATCH,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json", "Date": "Fri, 11 Dec 2026 22:00:37 GMT", "Content-Length": "46", "Connection": "close"} {"id":1,"title":"Учить Go","done":false}
+GET /tasks?q=Go -> 200 {"Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "GET,POST,PATCH,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json", "Date": "Fri, 11 Dec 2026 22:00:37 GMT", "Content-Length": "48", "Connection": "close"} [{"id":1,"title":"Учить Go","done":false}]
+PATCH /tasks/1 -> 200 {"Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "GET,POST,PATCH,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json", "Date": "Fri, 11 Dec 2026 22:00:37 GMT", "Content-Length": "45", "Connection": "close"} {"id":1,"title":"Учить Go","done":true}
+GET /tasks/1 -> 200 {"Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "GET,POST,PATCH,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json", "Date": "Fri, 11 Dec 2026 22:00:37 GMT", "Content-Length": "45", "Connection": "close"} {"id":1,"title":"Учить Go","done":true}
+POST /tasks -> 400 {"Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "GET,POST,PATCH,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json", "Date": "Fri, 11 Dec 2026 22:00:37 GMT", "Content-Length": "30", "Connection": "close"} {"error":"title is required"}
+GET /tasks/abc -> 400 {"Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "GET,POST,PATCH,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json", "Date": "Fri, 11 Dec 2026 22:00:37 GMT", "Content-Length": "23", "Connection": "close"} {"error":"invalid id"}
+GET /tasks/9999 -> 404 {"Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "GET,POST,PATCH,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json", "Date": "Fri, 11 Dec 2026 22:00:37 GMT", "Content-Length": "27", "Connection": "close"} {"error":"task not found"}
+OPTIONS /tasks -> 204 {"Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "GET,POST,PATCH,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Date": "Fri, 11 Dec 2026 22:00:37 GMT", "Connection": "close"} 
+DELETE /tasks/1 -> 204 {"Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "GET,POST,PATCH,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Date": "Fri, 11 Dec 2026 22:00:37 GMT", "Connection": "close"} 
+GET /tasks/1 -> 404 {"Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "GET,POST,PATCH,DELETE,OPTIONS", "Access-Control-Allow-Origin": "*", "Content-Type": "application/json", "Date": "Fri, 11 Dec 2026 22:00:37 GMT", "Content-Length": "27", "Connection": "close"} {"error":"task not found"}
+LIVE HTTP assertions passed
+SERVER LOG:
+2026/12/12 01:00:37 GET /health 200 duration=0s
+2026/12/12 01:00:37 GET /tasks 200 duration=0s
+2026/12/12 01:00:37 POST /tasks 201 duration=516.8µs
+2026/12/12 01:00:37 GET /tasks/1 200 duration=0s
+2026/12/12 01:00:37 GET /tasks 200 duration=0s
+2026/12/12 01:00:37 PATCH /tasks/1 200 duration=0s
+2026/12/12 01:00:37 GET /tasks/1 200 duration=0s
+2026/12/12 01:00:37 POST /tasks 400 duration=0s
+2026/12/12 01:00:37 GET /tasks/abc 400 duration=0s
+2026/12/12 01:00:37 GET /tasks/9999 404 duration=0s
+2026/12/12 01:00:37 OPTIONS /tasks 204 duration=0s
+2026/12/12 01:00:37 DELETE /tasks/1 204 duration=0s
+2026/12/12 01:00:37 GET /tasks/1 404 duration=0s
+live_exit_code=0

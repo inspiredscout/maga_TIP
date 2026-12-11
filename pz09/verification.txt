@@ -1,0 +1,92 @@
+$ go get github.com/jackc/pgx/v5/stdlib golang.org/x/crypto/bcrypt
+go: downloading github.com/jackc/pgx/v5 v5.13.0
+go: downloading golang.org/x/crypto v0.61.0
+go: downloading github.com/jackc/pgx v3.6.2+incompatible
+go: downloading github.com/jackc/puddle/v2 v2.2.3
+go: downloading golang.org/x/text v0.45.0
+go: downloading golang.org/x/sync v0.22.0
+go: downloading golang.org/x/sync v0.25.0
+go: added github.com/jackc/pgpassfile v1.0.0
+go: added github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+go: added github.com/jackc/pgx/v5 v5.13.0
+go: added github.com/jackc/puddle/v2 v2.2.3
+go: added golang.org/x/crypto v0.61.0
+go: added golang.org/x/sync v0.25.0
+go: added golang.org/x/text v0.45.0
+exit=0
+$ go test ./...
+# example.com/pz09/internal/app [example.com/pz09/internal/app.test]
+internal\app\auth_test.go:6:9: undefined: New
+FAIL	example.com/pz09/internal/app [build failed]
+FAIL
+exit=1
+$ go test -v ./...
+?   	example.com/pz09/cmd/api	[no test files]
+=== RUN   TestRegistration
+--- PASS: TestRegistration (0.05s)
+PASS
+ok  	example.com/pz09/internal/app	0.171s
+exit=0
+$ go mod tidy
+exit=0
+$ gofmt -w internal\app\auth.go internal\app\auth_test.go cmd\api\main.go
+exit=0
+$ go test -count=1 -v ./...
+?   	example.com/pz09/cmd/api	[no test files]
+=== RUN   TestRegistration
+--- PASS: TestRegistration (0.03s)
+PASS
+ok  	example.com/pz09/internal/app	0.143s
+exit=0
+$ go vet ./...
+exit=0
+$ go build -o bin/server.exe ./cmd/api
+exit=0
+$ curl POST /auth/register
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Date: Fri, 11 Dec 2026 21:56:38 GMT
+Content-Length: 166
+
+{"status":"ok","user":{"id":5,"email":"curl1797026198345679400@example.com","createdAt":"2026-12-11 21:56:38.534558+00","updatedAt":"2026-12-11 21:56:38.534558+00"}}
+
+$ curl POST /auth/register
+HTTP/1.1 409 Conflict
+Content-Type: application/json; charset=utf-8
+Date: Fri, 11 Dec 2026 21:56:38 GMT
+Content-Length: 24
+
+{"error":"email_taken"}
+
+$ curl POST /auth/login
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Fri, 11 Dec 2026 21:56:38 GMT
+Content-Length: 166
+
+{"status":"ok","user":{"id":5,"email":"curl1797026198345679400@example.com","createdAt":"2026-12-11 21:56:38.534558+00","updatedAt":"2026-12-11 21:56:38.534558+00"}}
+
+$ curl POST /auth/login
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json; charset=utf-8
+Date: Fri, 11 Dec 2026 21:56:39 GMT
+Content-Length: 32
+
+{"error":"invalid_credentials"}
+
+$ gofmt -w cmd internal
+exit=0
+$ go test -count=1 ./...
+?   	example.com/pz09/cmd/api	[no test files]
+ok  	example.com/pz09/internal/app	0.148s
+exit=0
+$ go vet ./...
+exit=0
+$ go build -o bin/server.exe ./cmd/api
+exit=0
+AST audit PASS: 3 Go files, zero comment groups
+?   	example.com/pz09/cmd/api	[no test files]
+=== RUN   TestRegistration
+--- PASS: TestRegistration (0.03s)
+PASS
+ok  	example.com/pz09/internal/app	0.158s

@@ -1,0 +1,32 @@
+$ go version && git --version && gofmt -l . && go test -count=1 -v ./... && go vet ./... && go build -o bin/server.exe ./cmd/server
+go version go1.27.1 windows/amd64
+git version 2.56.1.windows.1
+=== RUN   TestHealth
+    health_test.go:23: GET /health -> 200 {"status":"ok","time":"2026-12-11T21:59:37Z"}
+--- PASS: TestHealth (0.00s)
+=== RUN   TestUser
+    main_test.go:23: GET /user -> 200 {"id":"2565ba32-2fa5-441a-a8a1-f89d61231362","name":"Gopher"}
+    main_test.go:23: GET /user -> 200 {"id":"4dddc62a-f40e-4a7b-ae85-a33b8ec339d1","name":"Gopher"}
+--- PASS: TestUser (0.00s)
+=== RUN   TestHello
+    main_test.go:32: GET /hello -> 200 "Hello, world!\n"
+--- PASS: TestHello (0.00s)
+PASS
+ok  	example.com/pz01/cmd/server	0.619s
+exit_code=0
+
+$ gofmt -l . && go test ./... && go vet ./... && go build -o bin/server.exe ./cmd/server
+ok  	example.com/pz01/cmd/server	(cached)
+final_exit_code=0
+
+LIVE EXECUTABLE C:/code/maga_TIP/pz01/bin/server.exe port 57623
+GET /hello -> 200 {"Date": "Fri, 11 Dec 2026 22:00:23 GMT", "Content-Length": "14", "Content-Type": "text/plain; charset=utf-8", "Connection": "close"} Hello, world!
+GET /user -> 200 {"Content-Type": "application/json", "Date": "Fri, 11 Dec 2026 22:00:23 GMT", "Content-Length": "62", "Connection": "close"} {"id":"e357b35e-36bf-4ac7-8a28-7e31c9580958","name":"Gopher"}
+GET /health -> 200 {"Content-Type": "application/json", "Date": "Fri, 11 Dec 2026 22:00:23 GMT", "Content-Length": "46", "Connection": "close"} {"status":"ok","time":"2026-12-11T22:00:23Z"}
+LIVE HTTP assertions passed
+SERVER LOG:
+live_exit_code=0
+
+go run ./cmd/server APP_PORT=59861 -> GET /hello status=200 body='Hello, world!\n'
+taskkill tree exit_code=0
+go_run_exit_code=0

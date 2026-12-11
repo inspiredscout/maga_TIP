@@ -1,0 +1,75 @@
+# example.com/pz5 [example.com/pz5.test]
+.\repository_test.go:5:10: undefined: openDB
+.\repository_test.go:6:10: undefined: migrate
+.\repository_test.go:7:5: undefined: NewRepo
+FAIL	example.com/pz5 [build failed]
+FAIL
+=== RUN   TestCreateAndList
+--- PASS: TestCreateAndList (0.02s)
+PASS
+ok  	example.com/pz5	0.123s
+# example.com/pz5 [example.com/pz5.test]
+.\repository_test.go:5:9: r.CreateMany undefined (type *Repo has no field or method CreateMany)
+.\repository_test.go:6:13: r.ListDone undefined (type *Repo has no field or method ListDone)
+.\repository_test.go:7:56: r.FindByID undefined (type *Repo has no field or method FindByID)
+.\repository_test.go:8:11: r.FindByID undefined (type *Repo has no field or method FindByID)
+.\repository_test.go:9:54: r.CreateMany undefined (type *Repo has no field or method CreateMany)
+FAIL	example.com/pz5 [build failed]
+FAIL
+=== RUN   TestFilterFindAndTransaction
+--- PASS: TestFilterFindAndTransaction (0.02s)
+=== RUN   TestCreateAndList
+--- PASS: TestCreateAndList (0.01s)
+PASS
+ok  	example.com/pz5	0.153s
+
+FINAL VERIFICATION
+go version go1.27.1 windows/amd64
+=== RUN   TestFilterFindAndTransaction
+--- PASS: TestFilterFindAndTransaction (0.01s)
+=== RUN   TestCreateAndList
+--- PASS: TestCreateAndList (0.01s)
+PASS
+ok  	example.com/pz5	0.138s
+2026/12/12 00:54:18 Connected to PostgreSQL
+#1 | test-1797025844233288500 | done=false | 2026-12-12T00:50:44+03:00
+#2 | batch-1797025970711537500 | done=false | 2026-12-12T00:52:50+03:00
+#3 | batch-1797025970711537500 | done=false | 2026-12-12T00:52:50+03:00
+#4 | test-1797025970723471300 | done=false | 2026-12-12T00:52:50+03:00
+#5 | batch-1797026055543113600 | done=false | 2026-12-12T00:54:15+03:00
+#6 | batch-1797026055543113600 | done=false | 2026-12-12T00:54:15+03:00
+#7 | test-1797026055554611500 | done=false | 2026-12-12T00:54:15+03:00
+#8 | Сделать ПЗ №5 | done=false | 2026-12-12T00:54:18+03:00
+#9 | Купить кофе | done=false | 2026-12-12T00:54:18+03:00
+#10 | Проверить отчёты | done=false | 2026-12-12T00:54:18+03:00
+FindByID: &{ID:1 Title:test-1797025844233288500 Done:false CreatedAt:2026-12-12 00:50:44.23446 +0300 MSK}
+Pending=10 elapsed=10.5236ms pool={MaxOpenConnections:10 OpenConnections:1 InUse:0 Idle:1 WaitCount:0 WaitDuration:0s MaxIdleClosed:0 MaxIdleTimeClosed:0 MaxLifetimeClosed:0}
+
+VERIFIED FINAL: test, vet, build
+=== RUN   TestFilterFindAndTransaction
+--- PASS: TestFilterFindAndTransaction (0.02s)
+=== RUN   TestCreateAndList
+--- PASS: TestCreateAndList (0.01s)
+PASS
+ok  	example.com/pz5	0.164s
+go vet ./...: PASS
+go build: PASS
+                                         version                                          
+------------------------------------------------------------------------------------------
+ PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+(1 row)
+
+ id |           title           | done |          created_at           
+----+---------------------------+------+-------------------------------
+  1 | test-1797025844233288500  | f    | 2026-12-11 21:50:44.23446+00
+  2 | batch-1797025970711537500 | f    | 2026-12-11 21:52:50.712505+00
+  3 | batch-1797025970711537500 | f    | 2026-12-11 21:52:50.712505+00
+  4 | test-1797025970723471300  | f    | 2026-12-11 21:52:50.724924+00
+  5 | batch-1797026055543113600 | f    | 2026-12-11 21:54:15.543403+00
+  6 | batch-1797026055543113600 | f    | 2026-12-11 21:54:15.543403+00
+  7 | test-1797026055554611500  | f    | 2026-12-11 21:54:15.555333+00
+  8 | Сделать ПЗ №5             | f    | 2026-12-11 21:54:18.524155+00
+  9 | Купить кофе               | f    | 2026-12-11 21:54:18.524155+00
+ 10 | Проверить отчёты          | f    | 2026-12-11 21:54:18.524155+00
+(10 rows)
+

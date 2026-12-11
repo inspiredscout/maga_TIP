@@ -1,0 +1,106 @@
+$ go test ./...
+# example.com/pz11/internal/http [example.com/pz11/internal/http.test]
+internal\http\notes_test.go:3:32: undefined: New
+internal\http\notes_test.go:5:46: undefined: New
+FAIL	example.com/pz11/internal/http [build failed]
+FAIL
+exit=1
+$ go test -v ./...
+?   	example.com/pz11/cmd/api	[no test files]
+?   	example.com/pz11/internal/core	[no test files]
+?   	example.com/pz11/internal/core/service	[no test files]
+=== RUN   TestCRUD
+--- PASS: TestCRUD (0.00s)
+=== RUN   TestConcurrentRequests
+--- PASS: TestConcurrentRequests (0.00s)
+PASS
+ok  	example.com/pz11/internal/http	0.528s
+?   	example.com/pz11/internal/http/handlers	[no test files]
+?   	example.com/pz11/internal/repo	[no test files]
+exit=0
+$ go mod tidy
+exit=0
+$ gofmt -w internal\core\note.go internal\http\notes_test.go internal\http\router.go internal\repo\note_mem.go internal\http\handlers\notes.go internal\core\service\notes.go cmd\api\main.go
+exit=0
+$ go test -count=1 -v ./...
+?   	example.com/pz11/cmd/api	[no test files]
+?   	example.com/pz11/internal/core	[no test files]
+?   	example.com/pz11/internal/core/service	[no test files]
+=== RUN   TestCRUD
+--- PASS: TestCRUD (0.00s)
+=== RUN   TestConcurrentRequests
+--- PASS: TestConcurrentRequests (0.00s)
+PASS
+ok  	example.com/pz11/internal/http	0.500s
+?   	example.com/pz11/internal/http/handlers	[no test files]
+?   	example.com/pz11/internal/repo	[no test files]
+exit=0
+$ go vet ./...
+exit=0
+$ go build -o bin/server.exe ./cmd/api
+exit=0
+$ curl POST /api/v1/notes
+HTTP/1.1 201 Created
+Content-Type: application/json
+Location: /api/v1/notes/1
+Date: Fri, 11 Dec 2026 21:56:40 GMT
+Content-Length: 89
+
+{"id":1,"title":"Curl note","content":"Text","createdAt":"2026-12-11T21:56:40.7177127Z"}
+
+$ curl GET /api/v1/notes/1
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:40 GMT
+Content-Length: 89
+
+{"id":1,"title":"Curl note","content":"Text","createdAt":"2026-12-11T21:56:40.7177127Z"}
+
+$ curl PATCH /api/v1/notes/1
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:40 GMT
+Content-Length: 135
+
+{"id":1,"title":"Curl note","content":"Updated","createdAt":"2026-12-11T21:56:40.7177127Z","updatedAt":"2026-12-11T21:56:40.7429918Z"}
+
+$ curl DELETE /api/v1/notes/1
+HTTP/1.1 204 No Content
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:40 GMT
+
+
+$ curl GET /api/v1/notes/1
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:40 GMT
+Content-Length: 22
+
+{"error":"not_found"}
+
+$ gofmt -w cmd internal
+exit=0
+$ go test -count=1 ./...
+?   	example.com/pz11/cmd/api	[no test files]
+?   	example.com/pz11/internal/core	[no test files]
+?   	example.com/pz11/internal/core/service	[no test files]
+ok  	example.com/pz11/internal/http	0.431s
+?   	example.com/pz11/internal/http/handlers	[no test files]
+?   	example.com/pz11/internal/repo	[no test files]
+exit=0
+$ go vet ./...
+exit=0
+$ go build -o bin/server.exe ./cmd/api
+exit=0
+AST audit PASS: 7 Go files, zero comment groups
+?   	example.com/pz11/cmd/api	[no test files]
+?   	example.com/pz11/internal/core	[no test files]
+?   	example.com/pz11/internal/core/service	[no test files]
+=== RUN   TestCRUD
+--- PASS: TestCRUD (0.00s)
+=== RUN   TestConcurrentRequests
+--- PASS: TestConcurrentRequests (0.00s)
+PASS
+ok  	example.com/pz11/internal/http	0.582s
+?   	example.com/pz11/internal/http/handlers	[no test files]
+?   	example.com/pz11/internal/repo	[no test files]

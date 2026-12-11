@@ -1,0 +1,21 @@
+Total: 3.75s
+ROUTINE ======================== tip/pz13/internal/work.BenchmarkFibFast in C:\code\maga_TIP\pz13\internal\work\work_test.go
+      60ms      3.73s (flat, cum) 99.47% of Total
+         .          .     24:func BenchmarkFibFast(b *testing.B) {
+      30ms      370ms     25:	for b.Loop() {
+      30ms      3.36s     26:		result = FibFast(30)
+         .          .     27:	}
+         .          .     28:}
+         .          .     29:
+         .          .     30:var result int
+ROUTINE ======================== tip/pz13/internal/work.FibFast in C:\code\maga_TIP\pz13\internal\work\work.go
+     3.33s      3.33s (flat, cum) 88.80% of Total
+         .          .      3:func FibFast(n int) int {
+         .          .      4:	a, b := 0, 1
+     2.50s      2.50s      5:	for i := 0; i < n; i++ {
+     830ms      830ms      6:		a, b = b, a+b
+         .          .      7:	}
+         .          .      8:	return a
+         .          .      9:}
+         .          .     10:func Fib(n int) int {
+         .          .     11:	if n < 2 {

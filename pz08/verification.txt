@@ -1,0 +1,97 @@
+# example.com/pz8/internal/notes
+internal\notes\repo_test.go:2:46: no required module provides package example.com/pz8/internal/db; to add it:
+	go get example.com/pz8/internal/db
+FAIL	example.com/pz8/internal/notes [setup failed]
+FAIL
+?   	example.com/pz8/internal/db	[no test files]
+=== RUN   TestCreateGet
+--- PASS: TestCreateGet (0.03s)
+PASS
+ok  	example.com/pz8/internal/notes	0.144s
+?   	example.com/pz8/internal/db	[no test files]
+# example.com/pz8/internal/notes [example.com/pz8/internal/notes.test]
+internal\notes\repo_test.go:4:205: r.List undefined (type *Repo has no field or method List)
+internal\notes\repo_test.go:4: r.Update undefined (type *Repo has no field or method Update)
+internal\notes\repo_test.go:4: r.Delete undefined (type *Repo has no field or method Delete)
+FAIL	example.com/pz8/internal/notes [build failed]
+FAIL
+?   	example.com/pz8/internal/db	[no test files]
+=== RUN   TestCRUD
+--- PASS: TestCRUD (0.03s)
+=== RUN   TestCreateGet
+--- PASS: TestCreateGet (0.03s)
+PASS
+ok  	example.com/pz8/internal/notes	0.170s
+?   	example.com/pz8/internal/db	[no test files]
+# example.com/pz8/internal/notes [example.com/pz8/internal/notes.test]
+internal\notes\handler_test.go:3:36: undefined: NewHandler
+FAIL	example.com/pz8/internal/notes [build failed]
+FAIL
+
+FINAL VERIFICATION
+go version go1.27.1 windows/amd64
+?   	example.com/pz8/cmd/api	[no test files]
+?   	example.com/pz8/internal/db	[no test files]
+=== RUN   TestHTTPCRUD
+    handler_test.go:16: POST /api/v1/notes => 201 {"id":"6b1c71174a5f48e9df342a63","title":"First","content":"Body","createdAt":"2026-12-11T21:54:31.7512501Z","updatedAt":"2026-12-11T21:54:31.7512501Z"}
+    handler_test.go:16: GET /api/v1/notes/6b1c71174a5f48e9df342a63 => 200 {"id":"6b1c71174a5f48e9df342a63","title":"First","content":"Body","createdAt":"2026-12-11T21:54:31.751Z","updatedAt":"2026-12-11T21:54:31.751Z"}
+    handler_test.go:16: GET /api/v1/notes?q=first&limit=1&skip=0 => 200 [{"id":"6b1c71174a5f48e9df342a63","title":"First","content":"Body","createdAt":"2026-12-11T21:54:31.751Z","updatedAt":"2026-12-11T21:54:31.751Z"}]
+    handler_test.go:16: PATCH /api/v1/notes/6b1c71174a5f48e9df342a63 => 200 {"id":"6b1c71174a5f48e9df342a63","title":"First","content":"","createdAt":"2026-12-11T21:54:31.751Z","updatedAt":"2026-12-11T21:54:31.753Z"}
+    handler_test.go:16: POST /api/v1/notes => 409 {"error":"title exists"}
+    handler_test.go:16: PATCH /api/v1/notes/6b1c71174a5f48e9df342a63 => 400 {"error":"invalid patch"}
+    handler_test.go:16: POST /api/v1/notes => 400 {"error":"title required"}
+    handler_test.go:16: DELETE /api/v1/notes/6b1c71174a5f48e9df342a63 => 204 
+    handler_test.go:16: GET /api/v1/notes/6b1c71174a5f48e9df342a63 => 404 {"error":"not found"}
+    handler_test.go:16: DELETE /api/v1/notes/6b1c71174a5f48e9df342a63 => 404 {"error":"not found"}
+    handler_test.go:16: GET /api/v1/notes/bad => 404 {"error":"not found"}
+    handler_test.go:16: GET /health => 200 {"status":"ok"}
+    handler_test.go:16: GET /api/v1/notes => 200 []
+--- PASS: TestHTTPCRUD (0.03s)
+=== RUN   TestCRUD
+--- PASS: TestCRUD (0.03s)
+=== RUN   TestCreateGet
+--- PASS: TestCreateGet (0.03s)
+PASS
+ok  	example.com/pz8/internal/notes	0.202s
+
+VERIFIED FINAL: test, vet, build
+?   	example.com/pz8/cmd/api	[no test files]
+?   	example.com/pz8/internal/db	[no test files]
+=== RUN   TestHTTPCRUD
+    handler_test.go:16: POST /api/v1/notes => 201 {"id":"6b1c71be13b45238466eb191","title":"First","content":"Body","createdAt":"2026-12-11T21:57:18.4162839Z","updatedAt":"2026-12-11T21:57:18.4162839Z"}
+    handler_test.go:16: GET /api/v1/notes/6b1c71be13b45238466eb191 => 200 {"id":"6b1c71be13b45238466eb191","title":"First","content":"Body","createdAt":"2026-12-11T21:57:18.416Z","updatedAt":"2026-12-11T21:57:18.416Z"}
+    handler_test.go:16: GET /api/v1/notes?q=first&limit=1&skip=0 => 200 [{"id":"6b1c71be13b45238466eb191","title":"First","content":"Body","createdAt":"2026-12-11T21:57:18.416Z","updatedAt":"2026-12-11T21:57:18.416Z"}]
+    handler_test.go:16: PATCH /api/v1/notes/6b1c71be13b45238466eb191 => 200 {"id":"6b1c71be13b45238466eb191","title":"First","content":"","createdAt":"2026-12-11T21:57:18.416Z","updatedAt":"2026-12-11T21:57:18.418Z"}
+    handler_test.go:16: POST /api/v1/notes => 409 {"error":"title exists"}
+    handler_test.go:16: PATCH /api/v1/notes/6b1c71be13b45238466eb191 => 400 {"error":"invalid patch"}
+    handler_test.go:16: POST /api/v1/notes => 400 {"error":"title required"}
+    handler_test.go:16: DELETE /api/v1/notes/6b1c71be13b45238466eb191 => 204 
+    handler_test.go:16: GET /api/v1/notes/6b1c71be13b45238466eb191 => 404 {"error":"not found"}
+    handler_test.go:16: DELETE /api/v1/notes/6b1c71be13b45238466eb191 => 404 {"error":"not found"}
+    handler_test.go:16: GET /api/v1/notes/bad => 404 {"error":"not found"}
+    handler_test.go:16: GET /health => 200 {"status":"ok"}
+    handler_test.go:16: GET /api/v1/notes => 200 []
+--- PASS: TestHTTPCRUD (0.03s)
+=== RUN   TestCRUD
+--- PASS: TestCRUD (0.03s)
+=== RUN   TestCreateGet
+--- PASS: TestCreateGet (0.03s)
+PASS
+ok  	example.com/pz8/internal/notes	0.202s
+go vet ./...: PASS
+go build: PASS
+
+LIVE EXECUTABLE HTTP SMOKE
+2026/12/12 00:57:55 listening :8088
+POST /api/v1/notes => 201 {"id":"6b1c71e3c655be69e72bd03a","title":"Smoke-1797026275449133200","content":"Body","createdAt":"2026-12-11T21:57:55.4492275Z","updatedAt":"2026-12-11T21:57:55.4492275Z"}
+
+GET /api/v1/notes?q=smoke&limit=1&skip=0 => 200 [{"id":"6b1c71e3c655be69e72bd03a","title":"Smoke-1797026275449133200","content":"Body","createdAt":"2026-12-11T21:57:55.449Z","updatedAt":"2026-12-11T21:57:55.449Z"}]
+
+GET /api/v1/notes/6b1c71e3c655be69e72bd03a => 200 {"id":"6b1c71e3c655be69e72bd03a","title":"Smoke-1797026275449133200","content":"Body","createdAt":"2026-12-11T21:57:55.449Z","updatedAt":"2026-12-11T21:57:55.449Z"}
+
+PATCH /api/v1/notes/6b1c71e3c655be69e72bd03a => 200 {"id":"6b1c71e3c655be69e72bd03a","title":"Smoke-1797026275449133200","content":"Updated","createdAt":"2026-12-11T21:57:55.449Z","updatedAt":"2026-12-11T21:57:55.47Z"}
+
+DELETE /api/v1/notes/6b1c71e3c655be69e72bd03a => 204 
+GET /api/v1/notes/6b1c71e3c655be69e72bd03a => 404 {"error":"not found"}
+
+7.0.50

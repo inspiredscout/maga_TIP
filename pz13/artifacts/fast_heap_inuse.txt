@@ -1,0 +1,48 @@
+File: api.exe
+Build ID: C:\code\maga_TIP\pz13\bin\api.exe2026-12-12 01:00:04.7346352 +0300 MSK
+Type: inuse_space
+Time: 2026-12-12 01:00:12 MSK
+Showing nodes accounting for 4786.95kB, 100% of 4786.95kB total
+      flat  flat%   sum%        cum   cum%
+ 3090.65kB 64.56% 64.56%  3090.65kB 64.56%  runtime.mallocgc
+ 1184.27kB 24.74% 89.30%  1184.27kB 24.74%  runtime/pprof.StartCPUProfile
+  512.02kB 10.70%   100%   512.02kB 10.70%  internal/poll.init.func7
+         0     0%   100%   512.02kB 10.70%  internal/poll.(*FD).Read
+         0     0%   100%   512.02kB 10.70%  internal/poll.(*FD).execIO
+         0     0%   100%   512.02kB 10.70%  net.(*conn).Read
+         0     0%   100%   512.02kB 10.70%  net.(*netFD).Read
+         0     0%   100%  1184.27kB 24.74%  net/http.(*ServeMux).ServeHTTP
+         0     0%   100%  1184.27kB 24.74%  net/http.(*conn).serve
+         0     0%   100%   512.02kB 10.70%  net/http.(*connReader).backgroundRead
+         0     0%   100%  1184.27kB 24.74%  net/http.HandlerFunc.ServeHTTP
+         0     0%   100%  1184.27kB 24.74%  net/http.serverHandler.ServeHTTP
+         0     0%   100%  1184.27kB 24.74%  net/http/pprof.Profile
+         0     0%   100%   512.01kB 10.70%  runtime.(*scavengerState).sleep
+         0     0%   100%   512.01kB 10.70%  runtime.(*timer).maybeAdd
+         0     0%   100%   512.01kB 10.70%  runtime.(*timer).modify
+         0     0%   100%   512.01kB 10.70%  runtime.(*timer).reset (inline)
+         0     0%   100%   512.01kB 10.70%  runtime.(*timers).addHeap
+         0     0%   100%  1538.56kB 32.14%  runtime.allocm
+         0     0%   100%   512.01kB 10.70%  runtime.bgscavenge
+         0     0%   100%   512.56kB 10.71%  runtime.gopreempt_m (inline)
+         0     0%   100%   512.56kB 10.71%  runtime.goschedImpl
+         0     0%   100%   512.01kB 10.70%  runtime.growslice
+         0     0%   100%   512.56kB 10.71%  runtime.mProfStackInit (inline)
+         0     0%   100%   512.56kB 10.71%  runtime.makeProfStackFP (inline)
+         0     0%   100%   512.56kB 10.71%  runtime.makeslice
+         0     0%   100%   512.56kB 10.71%  runtime.mcommoninit
+         0     0%   100%   512.56kB 10.71%  runtime.morestack
+         0     0%   100%     1026kB 21.43%  runtime.mstart
+         0     0%   100%     1026kB 21.43%  runtime.mstart0
+         0     0%   100%     1026kB 21.43%  runtime.mstart1
+         0     0%   100%  1538.56kB 32.14%  runtime.newm
+         0     0%   100%  2066.08kB 43.16%  runtime.newobject
+         0     0%   100%   512.56kB 10.71%  runtime.newstack
+         0     0%   100%  1040.08kB 21.73%  runtime.procresize
+         0     0%   100%  1025.56kB 21.42%  runtime.resetspinning
+         0     0%   100%  1040.08kB 21.73%  runtime.rt0_go
+         0     0%   100%  1040.08kB 21.73%  runtime.schedinit
+         0     0%   100%  1538.56kB 32.14%  runtime.schedule
+         0     0%   100%  1538.56kB 32.14%  runtime.startm
+         0     0%   100%  1538.56kB 32.14%  runtime.wakep
+         0     0%   100%   512.02kB 10.70%  sync.(*Pool).Get

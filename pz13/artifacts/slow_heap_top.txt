@@ -1,0 +1,24 @@
+File: api.exe
+Build ID: C:\code\maga_TIP\pz13\bin\api.exe2026-12-12 01:00:04.7346352 +0300 MSK
+Type: alloc_space
+Time: 2026-12-12 01:00:07 MSK
+Showing nodes accounting for 2066.08kB, 100% of 2066.08kB total
+      flat  flat%   sum%        cum   cum%
+ 1553.08kB 75.17% 75.17%  1553.08kB 75.17%  runtime.mallocgc
+     513kB 24.83%   100%      513kB 24.83%  bufio.NewWriterSize (inline)
+         0     0%   100%      513kB 24.83%  net/http.(*conn).readRequest
+         0     0%   100%      513kB 24.83%  net/http.(*conn).serve
+         0     0%   100%      513kB 24.83%  net/http.newBufioWriterSize
+         0     0%   100%      513kB 24.83%  runtime.allocm
+         0     0%   100%      513kB 24.83%  runtime.mstart
+         0     0%   100%      513kB 24.83%  runtime.mstart0
+         0     0%   100%      513kB 24.83%  runtime.mstart1
+         0     0%   100%      513kB 24.83%  runtime.newm
+         0     0%   100%  1553.08kB 75.17%  runtime.newobject
+         0     0%   100%  1040.08kB 50.34%  runtime.procresize
+         0     0%   100%      513kB 24.83%  runtime.resetspinning
+         0     0%   100%  1040.08kB 50.34%  runtime.rt0_go
+         0     0%   100%  1040.08kB 50.34%  runtime.schedinit
+         0     0%   100%      513kB 24.83%  runtime.schedule
+         0     0%   100%      513kB 24.83%  runtime.startm
+         0     0%   100%      513kB 24.83%  runtime.wakep

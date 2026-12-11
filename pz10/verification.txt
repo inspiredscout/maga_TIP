@@ -1,0 +1,150 @@
+$ go get github.com/golang-jwt/jwt/v5 golang.org/x/crypto/bcrypt
+go: downloading github.com/golang-jwt/jwt/v5 v5.4.0
+go: downloading github.com/golang-jwt/jwt v3.2.2+incompatible
+go: added github.com/golang-jwt/jwt/v5 v5.4.0
+go: added golang.org/x/crypto v0.61.0
+exit=0
+$ go test ./...
+# example.com/pz10/internal/app [example.com/pz10/internal/app.test]
+internal\app\auth_test.go:4:7: undefined: New
+FAIL	example.com/pz10/internal/app [build failed]
+FAIL
+exit=1
+$ go test -v ./...
+?   	example.com/pz10/cmd/server	[no test files]
+=== RUN   TestJWTFlow
+--- PASS: TestJWTFlow (0.22s)
+PASS
+ok  	example.com/pz10/internal/app	0.776s
+exit=0
+$ go mod tidy
+exit=0
+$ gofmt -w internal\app\auth.go internal\app\auth_test.go cmd\server\main.go
+exit=0
+$ go test -count=1 -v ./...
+?   	example.com/pz10/cmd/server	[no test files]
+=== RUN   TestJWTFlow
+--- PASS: TestJWTFlow (0.21s)
+PASS
+ok  	example.com/pz10/internal/app	0.824s
+exit=0
+$ go vet ./...
+exit=0
+$ go build -o bin/server.exe ./cmd/server
+exit=0
+$ curl POST /api/v1/login
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:39 GMT
+Content-Length: 1037
+
+{"access":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJwejEwLWNsaWVudHMiLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNzk3MDI3MDk5LCJpYXQiOjE3OTcwMjYxOTksImlzcyI6InB6MTAtYXV0aCIsImp0aSI6IjAxMDEyODY2YTI3ZjJmY2YxN2NjOGQzNzg3NThlZGRmIiwia2luZCI6ImFjY2VzcyIsInJvbGUiOiJhZG1pbiIsInN1YiI6IjEifQ.AKGFWwkdWwJMQI9xTSqDWpE35UyLPS2ri7Cs1hBZj9E","expires_in":900,"refresh":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJwejEwLWNsaWVudHMiLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNzk3NjMwOTk5LCJpYXQiOjE3OTcwMjYxOTksImlzcyI6InB6MTAtYXV0aCIsImp0aSI6IjJhZGYxZWY3MjM3ZmIxMDA1MzdmNTc5YTczZTEwOWIxIiwia2luZCI6InJlZnJlc2giLCJyb2xlIjoiYWRtaW4iLCJzdWIiOiIxIn0.Gdrg-Kw1L62zTx6rIZ7DnfcXgE2RJLTUnCAcJSWXsqM","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJwejEwLWNsaWVudHMiLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNzk3MDI3MDk5LCJpYXQiOjE3OTcwMjYxOTksImlzcyI6InB6MTAtYXV0aCIsImp0aSI6IjAxMDEyODY2YTI3ZjJmY2YxN2NjOGQzNzg3NThlZGRmIiwia2luZCI6ImFjY2VzcyIsInJvbGUiOiJhZG1pbiIsInN1YiI6IjEifQ.AKGFWwkdWwJMQI9xTSqDWpE35UyLPS2ri7Cs1hBZj9E"}
+
+$ curl GET /api/v1/me
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:39 GMT
+Content-Length: 54
+
+{"email":"admin@example.com","id":"1","role":"admin"}
+
+$ curl GET /api/v1/admin/stats
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:39 GMT
+Content-Length: 28
+
+{"users":2,"version":"1.0"}
+
+$ curl POST /api/v1/refresh
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:39 GMT
+Content-Length: 1037
+
+{"access":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJwejEwLWNsaWVudHMiLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNzk3MDI3MDk5LCJpYXQiOjE3OTcwMjYxOTksImlzcyI6InB6MTAtYXV0aCIsImp0aSI6IjYwOTZiODRhNTU2OTA2YzJiMGRjMDFiZTk1ZDI3NGZhIiwia2luZCI6ImFjY2VzcyIsInJvbGUiOiJhZG1pbiIsInN1YiI6IjEifQ.0q_cp7NcWahrHeTyEpMut21z__KA1PfehcolZ4ntJM4","expires_in":900,"refresh":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJwejEwLWNsaWVudHMiLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNzk3NjMwOTk5LCJpYXQiOjE3OTcwMjYxOTksImlzcyI6InB6MTAtYXV0aCIsImp0aSI6IjY2NzA2OGNkMjAyNTM4MTA3MmE2ZTQ3MzE4ZGJkY2IwIiwia2luZCI6InJlZnJlc2giLCJyb2xlIjoiYWRtaW4iLCJzdWIiOiIxIn0.nXkgLgyVmGzrmzsXFswqWtFJXign8rsOcUzqtJXWyZM","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJwejEwLWNsaWVudHMiLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNzk3MDI3MDk5LCJpYXQiOjE3OTcwMjYxOTksImlzcyI6InB6MTAtYXV0aCIsImp0aSI6IjYwOTZiODRhNTU2OTA2YzJiMGRjMDFiZTk1ZDI3NGZhIiwia2luZCI6ImFjY2VzcyIsInJvbGUiOiJhZG1pbiIsInN1YiI6IjEifQ.0q_cp7NcWahrHeTyEpMut21z__KA1PfehcolZ4ntJM4"}
+
+$ curl POST /api/v1/refresh
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:39 GMT
+Content-Length: 25
+
+{"error":"unauthorized"}
+
+$ curl POST /api/v1/login
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:39 GMT
+Content-Length: 1028
+
+{"access":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJwejEwLWNsaWVudHMiLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJleHAiOjE3OTcwMjcwOTksImlhdCI6MTc5NzAyNjE5OSwiaXNzIjoicHoxMC1hdXRoIiwianRpIjoiMGU3OTQ3ZTYwYzQxMjU5ODBkMWFkYmJjMjBlOWY2NzgiLCJraW5kIjoiYWNjZXNzIiwicm9sZSI6InVzZXIiLCJzdWIiOiIyIn0.pkB7xzx-mUWVSHv_XP5CZJ_AK8qYoUdTvoa_V3aWS98","expires_in":900,"refresh":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJwejEwLWNsaWVudHMiLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJleHAiOjE3OTc2MzA5OTksImlhdCI6MTc5NzAyNjE5OSwiaXNzIjoicHoxMC1hdXRoIiwianRpIjoiMWFmYzllNjRhMDg4NDFlZTJiN2VkZjRjOGEzNTgxYzciLCJraW5kIjoicmVmcmVzaCIsInJvbGUiOiJ1c2VyIiwic3ViIjoiMiJ9.vFqtDISZlVG01qycBoB4qFlAubARgOQm9l9D0NnudmM","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJwejEwLWNsaWVudHMiLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJleHAiOjE3OTcwMjcwOTksImlhdCI6MTc5NzAyNjE5OSwiaXNzIjoicHoxMC1hdXRoIiwianRpIjoiMGU3OTQ3ZTYwYzQxMjU5ODBkMWFkYmJjMjBlOWY2NzgiLCJraW5kIjoiYWNjZXNzIiwicm9sZSI6InVzZXIiLCJzdWIiOiIyIn0.pkB7xzx-mUWVSHv_XP5CZJ_AK8qYoUdTvoa_V3aWS98"}
+
+$ curl GET /api/v1/admin/stats
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:39 GMT
+Content-Length: 22
+
+{"error":"forbidden"}
+
+$ curl GET /api/v1/users/1
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:39 GMT
+Content-Length: 22
+
+{"error":"forbidden"}
+
+$ curl GET /api/v1/users/2
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Fri, 11 Dec 2026 21:56:39 GMT
+Content-Length: 52
+
+{"id":"2","email":"user@example.com","role":"user"}
+
+$ gofmt -w cmd internal
+exit=0
+$ go test -count=1 ./...
+?   	example.com/pz10/cmd/server	[no test files]
+ok  	example.com/pz10/internal/app	0.634s
+exit=0
+$ go vet ./...
+exit=0
+$ go build -o bin/server.exe ./cmd/server
+exit=0
+=== RUN   TestRefreshRejectsMissingEmail
+--- FAIL: TestRefreshRejectsMissingEmail (0.09s)
+panic: interface conversion: interface {} is nil, not string [recovered, repanicked]
+
+goroutine 21 [running]:
+testing.tRunner.func1.2({0x7ff724849290, 0x28271288d830})
+	C:/Program Files/Go/src/testing/testing.go:2123 +0x239
+testing.tRunner.func1()
+	C:/Program Files/Go/src/testing/testing.go:2126 +0x329
+panic({0x7ff724849290?, 0x28271288d830?})
+	C:/Program Files/Go/src/runtime/panic.go:859 +0x125
+example.com/pz10/internal/app.(*server).refresh(0x282712892b80, {0x7ff7248b3990, 0x282712892e00}, 0x2827129023c0)
+	C:/code/maga_TIP/pz10/internal/app/auth.go:168 +0x613
+net/http.HandlerFunc.ServeHTTP(0x2827128b23c0?, {0x7ff7248b3990?, 0x282712892e00?}, 0xc?)
+	C:/Program Files/Go/src/net/http/server.go:2338 +0x29
+net/http.(*ServeMux).ServeHTTP(0x7ff7248b3c38?, {0x7ff7248b3990, 0x282712892e00}, 0x2827129023c0)
+	C:/Program Files/Go/src/net/http/server.go:2903 +0x1cf
+example.com/pz10/internal/app.TestRefreshRejectsMissingEmail(0x282712908200)
+	C:/code/maga_TIP/pz10/internal/app/claims_test.go:16 +0x6f8
+testing.tRunner(0x282712908200, 0x7ff7248b4890)
+	C:/Program Files/Go/src/testing/testing.go:2193 +0xc3
+created by testing.(*T).Run in goroutine 1
+	C:/Program Files/Go/src/testing/testing.go:2258 +0x4b4
+FAIL	example.com/pz10/internal/app	0.681s
+FAIL
+red exit=1
+AST audit PASS: 4 Go files, zero comment groups
+?   	example.com/pz10/cmd/server	[no test files]
+=== RUN   TestJWTFlow
+--- PASS: TestJWTFlow (0.22s)
+=== RUN   TestRefreshRejectsMissingEmail
+--- PASS: TestRefreshRejectsMissingEmail (0.09s)
+PASS
+ok  	example.com/pz10/internal/app	0.914s

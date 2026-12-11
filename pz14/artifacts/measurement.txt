@@ -1,0 +1,52 @@
+BEFORE search
+Seq Scan on benchmark_notes  (cost=0.00..14087.00 rows=250 width=13) (actual time=0.252..13.618 rows=50 loops=1)
+  Filter: (to_tsvector('simple'::regconfig, title) @@ '''redis'''::tsquery)
+  Rows Removed by Filter: 49950
+  Buffers: shared hit=962
+Planning:
+  Buffers: shared hit=33
+Planning Time: 0.200 ms
+Execution Time: 13.630 ms
+BEFORE OFFSET
+Limit  (cost=8712.41..8712.46 rows=20 width=122) (actual time=14.240..14.243 rows=20 loops=1)
+  Buffers: shared hit=962, temp read=722 written=848
+  ->  Sort  (cost=8612.41..8737.41 rows=50000 width=122) (actual time=11.324..13.510 rows=40020 loops=1)
+        Sort Key: created_at DESC, id DESC
+        Sort Method: external merge  Disk: 6760kB
+        Buffers: shared hit=962, temp read=722 written=848
+        ->  Seq Scan on benchmark_notes  (cost=0.00..1462.00 rows=50000 width=122) (actual time=0.002..1.911 rows=50000 loops=1)
+              Buffers: shared hit=962
+Planning:
+  Buffers: shared hit=27
+Planning Time: 0.089 ms
+Execution Time: 14.864 ms
+scenario=list slow=true pool=1 requests=80 concurrency=8 RPS=72.43 p95=261.1329ms p99=380.0929ms errors=0 error_rate=0.00% open=1 idle=1 in_use=0 wait_count=79 wait=7.3334759s
+scenario=batch slow=true pool=1 requests=80 concurrency=8 RPS=61.06 p95=177.3358ms p99=184.2992ms errors=0 error_rate=0.00% open=1 idle=1 in_use=0 wait_count=1674 wait=16.2594617s
+scenario=list slow=true pool=8 requests=80 concurrency=8 RPS=427.72 p95=26.5007ms p99=28.0739ms errors=0 error_rate=0.00% open=8 idle=8 in_use=0 wait_count=0 wait=0s
+scenario=batch slow=true pool=8 requests=80 concurrency=8 RPS=437.25 p95=20.2912ms p99=20.8198ms errors=0 error_rate=0.00% open=8 idle=8 in_use=0 wait_count=0 wait=0s
+AFTER search
+Bitmap Heap Scan on benchmark_notes  (cost=21.20..229.11 rows=60 width=13) (actual time=0.018..0.050 rows=50 loops=1)
+  Recheck Cond: (to_tsvector('simple'::regconfig, title) @@ '''redis'''::tsquery)
+  Heap Blocks: exact=50
+  Buffers: shared hit=52
+  ->  Bitmap Index Scan on bench_title_gin  (cost=0.00..21.18 rows=60 width=0) (actual time=0.012..0.012 rows=50 loops=1)
+        Index Cond: (to_tsvector('simple'::regconfig, title) @@ '''redis'''::tsquery)
+        Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=46 read=1
+Planning Time: 0.252 ms
+Execution Time: 0.072 ms
+AFTER keyset
+Limit  (cost=0.29..4.56 rows=20 width=122) (actual time=0.017..0.019 rows=20 loops=1)
+  Buffers: shared hit=2 read=2
+  ->  Index Scan Backward using bench_created_id on benchmark_notes  (cost=0.29..2123.78 rows=9960 width=122) (actual time=0.016..0.018 rows=20 loops=1)
+        Index Cond: (ROW(created_at, id) < ROW(('2025-01-01 00:00:00+00'::timestamp with time zone + '02:46:41'::interval), 10001))
+        Buffers: shared hit=2 read=2
+Planning:
+  Buffers: shared hit=6
+Planning Time: 0.061 ms
+Execution Time: 0.052 ms
+scenario=list slow=false pool=1 requests=80 concurrency=8 RPS=1130.19 p95=15.0306ms p99=33.0893ms errors=0 error_rate=0.00% open=1 idle=1 in_use=0 wait_count=79 wait=456.6028ms
+scenario=batch slow=false pool=1 requests=80 concurrency=8 RPS=1132.93 p95=15.549ms p99=22.3215ms errors=0 error_rate=0.00% open=1 idle=1 in_use=0 wait_count=158 wait=911.5987ms
+scenario=list slow=false pool=8 requests=80 concurrency=8 RPS=3721.05 p95=8.3869ms p99=9.954ms errors=0 error_rate=0.00% open=8 idle=8 in_use=0 wait_count=0 wait=0s
+scenario=batch slow=false pool=8 requests=80 concurrency=8 RPS=5084.01 p95=2.0821ms p99=2.1056ms errors=0 error_rate=0.00% open=8 idle=8 in_use=0 wait_count=0 wait=0s

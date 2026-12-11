@@ -1,0 +1,9 @@
+goos: windows
+goarch: amd64
+pkg: tip/pz13/internal/work
+cpu: Intel(R) Core(TM) i7-14700K
+BenchmarkFib-28    	     480	   2498746 ns/op	     154 B/op	       2 allocs/op
+BenchmarkFib-28    	     478	   2500922 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFib-28    	     472	   3038045 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	tip/pz13/internal/work	3.850s

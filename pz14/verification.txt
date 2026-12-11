@@ -1,0 +1,105 @@
+$ go version
+go version go1.27.1 windows/amd64
+exit_code=0
+
+$ go vet ./...
+exit_code=0
+
+$ go build -o bin/ ./cmd/...
+exit_code=0
+
+$ go test -count=1 -v -coverpkg=./internal/... -coverprofile=artifacts/coverage.out ./...
+?   	tip/pz14/cmd/api	[no test files]
+?   	tip/pz14/cmd/measure	[no test files]
+=== RUN   TestExperiment
+    measure_test.go:33: 
+        BEFORE search
+        Seq Scan on benchmark_notes  (cost=0.00..14087.00 rows=250 width=13) (actual time=0.428..12.795 rows=50 loops=1)
+          Filter: (to_tsvector('simple'::regconfig, title) @@ '''redis'''::tsquery)
+          Rows Removed by Filter: 49950
+          Buffers: shared hit=962
+        Planning:
+          Buffers: shared hit=33
+        Planning Time: 0.221 ms
+        Execution Time: 12.806 ms
+        BEFORE OFFSET
+        Limit  (cost=8712.41..8712.46 rows=20 width=122) (actual time=14.769..14.772 rows=20 loops=1)
+          Buffers: shared hit=962, temp read=722 written=848
+          ->  Sort  (cost=8612.41..8737.41 rows=50000 width=122) (actual time=11.690..13.859 rows=40020 loops=1)
+                Sort Key: created_at DESC, id DESC
+                Sort Method: external merge  Disk: 6760kB
+                Buffers: shared hit=962, temp read=722 written=848
+                ->  Seq Scan on benchmark_notes  (cost=0.00..1462.00 rows=50000 width=122) (actual time=0.003..1.940 rows=50000 loops=1)
+                      Buffers: shared hit=962
+        Planning:
+          Buffers: shared hit=27
+        Planning Time: 0.090 ms
+        Execution Time: 15.468 ms
+        scenario=list slow=true pool=1 requests=80 concurrency=8 RPS=76.24 p95=272.9531ms p99=495.7347ms errors=0 error_rate=0.00% open=1 idle=1 in_use=0 wait_count=79 wait=6.9709715s
+        scenario=batch slow=true pool=1 requests=80 concurrency=8 RPS=69.79 p95=149.7961ms p99=161.4821ms errors=0 error_rate=0.00% open=1 idle=1 in_use=0 wait_count=1677 wait=14.7890682s
+        scenario=list slow=true pool=8 requests=80 concurrency=8 RPS=428.99 p95=23.3751ms p99=26.4698ms errors=0 error_rate=0.00% open=8 idle=8 in_use=0 wait_count=0 wait=0s
+        scenario=batch slow=true pool=8 requests=80 concurrency=8 RPS=416.24 p95=22.346ms p99=23.3736ms errors=0 error_rate=0.00% open=8 idle=8 in_use=0 wait_count=0 wait=0s
+        AFTER search
+        Bitmap Heap Scan on benchmark_notes  (cost=21.15..197.09 rows=50 width=13) (actual time=0.018..0.050 rows=50 loops=1)
+          Recheck Cond: (to_tsvector('simple'::regconfig, title) @@ '''redis'''::tsquery)
+          Heap Blocks: exact=50
+          Buffers: shared hit=52
+          ->  Bitmap Index Scan on bench_title_gin  (cost=0.00..21.13 rows=50 width=0) (actual time=0.012..0.012 rows=50 loops=1)
+                Index Cond: (to_tsvector('simple'::regconfig, title) @@ '''redis'''::tsquery)
+                Buffers: shared hit=2
+        Planning:
+          Buffers: shared hit=46 read=1
+        Planning Time: 0.230 ms
+        Execution Time: 0.069 ms
+        AFTER keyset
+        Limit  (cost=0.29..4.53 rows=20 width=122) (actual time=0.017..0.019 rows=20 loops=1)
+          Buffers: shared hit=2 read=2
+          ->  Index Scan Backward using bench_created_id on benchmark_notes  (cost=0.29..2125.41 rows=10021 width=122) (actual time=0.017..0.018 rows=20 loops=1)
+                Index Cond: (ROW(created_at, id) < ROW(('2025-01-01 00:00:00+00'::timestamp with time zone + '02:46:41'::interval), 10001))
+                Buffers: shared hit=2 read=2
+        Planning:
+          Buffers: shared hit=6
+        Planning Time: 0.059 ms
+        Execution Time: 0.048 ms
+        scenario=list slow=false pool=1 requests=80 concurrency=8 RPS=1076.55 p95=15.104ms p99=30.617ms errors=0 error_rate=0.00% open=1 idle=1 in_use=0 wait_count=79 wait=481.9551ms
+        scenario=batch slow=false pool=1 requests=80 concurrency=8 RPS=1332.91 p95=13.4615ms p99=23.2425ms errors=0 error_rate=0.00% open=1 idle=1 in_use=0 wait_count=158 wait=871.0399ms
+        scenario=list slow=false pool=8 requests=80 concurrency=8 RPS=4188.59 p95=7.2063ms p99=8.7472ms errors=0 error_rate=0.00% open=8 idle=8 in_use=0 wait_count=0 wait=0s
+        scenario=batch slow=false pool=8 requests=80 concurrency=8 RPS=5318.37 p95=2.1309ms p99=2.5966ms errors=0 error_rate=0.00% open=8 idle=8 in_use=0 wait_count=0 wait=0s
+        
+--- PASS: TestExperiment (3.28s)
+PASS
+coverage: 71.2% of statements in ./internal/...
+ok  	tip/pz14/internal/experiment	4.093s	coverage: 71.2% of statements in ./internal/...
+=== RUN   TestEndpoints
+--- PASS: TestEndpoints (0.01s)
+PASS
+coverage: 32.0% of statements in ./internal/...
+ok  	tip/pz14/internal/httpapi	0.589s	coverage: 32.0% of statements in ./internal/...
+=== RUN   TestStore
+--- PASS: TestStore (0.05s)
+PASS
+coverage: 15.1% of statements in ./internal/...
+ok  	tip/pz14/internal/notes	0.516s	coverage: 15.1% of statements in ./internal/...
+exit_code=0
+
+$ go tool cover -func=artifacts/coverage.out
+tip/pz14/internal/experiment/measure.go:16:	Run		70.7%
+tip/pz14/internal/experiment/measure.go:98:	load		78.7%
+tip/pz14/internal/httpapi/handler.go:11:	New		85.5%
+tip/pz14/internal/notes/store.go:21:		table		100.0%
+tip/pz14/internal/notes/store.go:27:		Open		72.7%
+tip/pz14/internal/notes/store.go:42:		Migrate		100.0%
+tip/pz14/internal/notes/store.go:46:		Create		85.7%
+tip/pz14/internal/notes/store.go:56:		Batch		100.0%
+tip/pz14/internal/notes/store.go:59:		List		100.0%
+tip/pz14/internal/notes/store.go:65:		Page		100.0%
+tip/pz14/internal/notes/store.go:74:		Optimize	100.0%
+tip/pz14/internal/notes/store.go:78:		query		81.8%
+total:						(statements)	79.9%
+exit_code=0
+
+$ go tool cover -html=artifacts/coverage.out -o artifacts/coverage.html
+exit_code=0
+
+
+Live built API smoke: HTTP /notes 200; exit_code=0
